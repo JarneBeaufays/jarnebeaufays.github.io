@@ -179,7 +179,7 @@
       "../assets/images/abm/gallery_6.png"
     ],
     "playable": {
-      "src": "../assets/ads/pepsi.html",
+      "src": "../assets/playables/pepsi.html",
       "title": "Playable Pepsi ad — muted build",
       "height": 600,
       "caption": "A playable ad I built for Pepsi. This is a special muted build."
@@ -893,8 +893,8 @@
     ]
   },
   {
-    "slug": "ggj",
-    "title": "Global Game Jam: Theme Committee + Site Organizer",
+    "slug": "ggj-theme-committee",
+    "title": "Global Game Jam: Theme Committee",
     "year": "2025 Onwards",
     "client": "GGJ",
     "type": "Others",
@@ -902,17 +902,13 @@
       "Community Work",
       "Event"
     ],
-    "thumb": "../assets/images/ggj/thumb.jpg",
-    "hero": "../assets/images/ggj/thumb.jpg",
-    "short": "Co-organizing the Global Game Jam Antwerp site and contributing in the GGJ theme committee.",
+    "thumb": "../assets/images/ggj/ggjLogo.png",
+    "hero": "../assets/images/ggj/ggjLogo.png",
+    "short": "Contributing in the GGJ theme committee.",
     "sections": [
       {
         "title": "GGJ Theme and Diversifier Committee",
         "content": "Since the end of 2025, I was part of the GGJ theme committee and the diversifier committee.<br><br>It's been a rewarding experience, and in my first stint with the theme committee, my idea of <b>Mask</b> was selected as the official GGJ 2026 theme, which will guide the work of <b>35 thousand+</b> participants."
-      },
-      {
-        "title": "GGJA 2025 & 2026",
-        "content": "In 2025 and 2026, I co-organized the Antwerp GGJ site. Thanks to our sponsors, we manage to host an affordable two-night on-site game jam (food/drinks/snacks included) with <b>40-65</b> participants."
       },
       {
         "title": "GGJ",
@@ -926,6 +922,34 @@
             "href": "https://globalgamejam.org/global-game-jam-2026-diversifiers-have-arrived"
           }
         ]
+      }
+    ],
+    "gallery": [
+      "../assets/images/ggj/gallery_1.jpg",
+      "../assets/images/ggj/gallery_2.jpg",
+      "../assets/images/ggj/gallery_4.gif",
+      "../assets/images/ggj/gallery_5.jpg",
+      "../assets/images/ggj/gallery_6.png",
+      "../assets/images/ggj/gallery_7.jpg"
+    ]
+  },
+  {
+    "slug": "ggj-site-organizer",
+    "title": "Global Game Jam: Site Organizer",
+    "year": "2025 Onwards",
+    "client": "GGJ",
+    "type": "Others",
+    "tags": [
+      "Community Work",
+      "Event"
+    ],
+    "thumb": "../assets/images/ggj/ggja.jpg",
+    "hero": "../assets/images/ggj/ggja.jpg",
+    "short": "Co-organizing the Global Game Jam Antwerp site.",
+    "sections": [
+      {
+        "title": "GGJA 2025 & 2026",
+        "content": "In 2025 and 2026, I co-organized the Antwerp GGJ site. Thanks to our sponsors, we manage to host an affordable two-night on-site game jam (food/drinks/snacks included) with <b>40-65</b> participants."
       },
       {
         "title": "GGJA 2025 & 2026",
@@ -933,12 +957,15 @@
           {
             "label": "Article '25",
             "href": "https://previewlabs.com/ggj2025/"
+          },
+          {
+            "label": "Article '26",
+            "href": "https://previewlabs.com/previewlabs-at-the-global-game-jam-2026/"
           }
         ]
       }
     ],
     "gallery": [
-      "../assets/images/ggj/gallery_1.jpg",
       "../assets/images/ggj/gallery_2.jpg",
       "../assets/images/ggj/gallery_4.gif",
       "../assets/images/ggj/gallery_5.jpg",
