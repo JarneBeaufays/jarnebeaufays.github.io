@@ -1,2 +1,6 @@
 .DS_Store
 .DS_Store
+
+# local-only: design sandbox with the palette switcher, and Claude Code settings
+prototype/
+.claude/

@@ -1,591 +1,469 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <title>Resume — Jarne Beaufays, Game Programmer</title>
-  <meta name="description"
-    content="Resume of Jarne Beaufays: game programmer and project manager at PreviewLabs, with VR, multiplayer and rapid prototyping experience for Meta, Yale and Activision Blizzard Media." />
-  <link rel="canonical" href="https://jarnebeaufays.com/resume/" />
-
+  <title>Resume — Jarne Beaufays, game programmer</title>
+  <meta name="description" content="Resume of Jarne Beaufays: Belgian game programmer and project manager living in Amsterdam, with XR, multiplayer and rapid prototyping experience for Activision Blizzard, Yale University, MIT and more." />
+  <link rel="canonical" href="https://jarnebeaufays.github.io/resume/" />
   <meta property="og:type" content="profile" />
-  <meta property="og:site_name" content="Jarne Beaufays" />
-  <meta property="og:title" content="Resume — Jarne Beaufays, Game Programmer" />
-  <meta property="og:description"
-    content="Game programmer and project manager at PreviewLabs. VR, multiplayer and rapid prototyping." />
-  <meta property="og:image" content="https://jarnebeaufays.com/assets/images/og-cover.jpg" />
-  <meta property="og:url" content="https://jarnebeaufays.com/resume/" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:title" content="Resume — Jarne Beaufays, game programmer" />
+  <meta property="og:url" content="https://jarnebeaufays.github.io/resume/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="icon" href="../assets/images/favicon.png" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="../assets/css/theme.css" />
 
   <style>
-    :root { --nav-h: 56px; }
+    /* ============================================================
+       PROTOTYPE RESUME — same "Made with people" system as the
+       homepage prototype: cool paper, soft serif, // notes.
+       ============================================================ */
+    :root {
+      /* "Midnight Sky": #241571 · #7389ff · #b0b8ff · #f1f2f6 · #ff8600 */
+      --paper: #f1f2f6;
+      --paper-2: #e3e6fb;
+      --card: #ffffff;
+      --ink: #241571;
+      --ink-2: #4a4670;
+      --ink-3: #6c6890;
+      --line: #dcdff2;
+      --accent: #7389ff;
+      --accent-deep: #4357d6;
+      --accent-soft: #e2e6ff;
+      --lavender: #b0b8ff;
+      --sun: #ff8600;
+      --orange-text: #c25e00;
+      --ink-body: #2e2958;
+      --on-ink-2: #c9cdf5;
+      --shadow-rgb: 36, 21, 113;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --hand: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      --radius: 22px;
+      --shadow: 0 1px 0 rgba(var(--shadow-rgb), .04), 0 12px 32px -12px rgba(var(--shadow-rgb), .2);
+      --wrap: 1180px;
+    }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--nav-h) + 1.5rem);
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .5 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
+    body > * { position: relative; z-index: 1; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-family: var(--serif); font-variation-settings: "SOFT" 100; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: 0; }
+    .hand { font-family: var(--hand); font-weight: 700; font-size: 17px; letter-spacing: -.01em; color: var(--orange-text); }
+    .hand::before { content: "// "; opacity: .6; }
+    .kicker { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-deep); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+      font: 600 15px/1 var(--sans); text-decoration: none; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+      cursor: pointer; transition: transform .15s ease, background .15s ease, color .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--primary { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+    .btn--primary:hover { background: var(--ink); border-color: var(--ink); }
+    .btn--ghost:hover { background: var(--ink); color: var(--paper); }
+    .btn svg { width: 17px; height: 17px; }
+
+    /* ----------------------------- nav ----------------------------- */
+    .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+    .nav.scrolled { border-bottom-color: var(--line); }
+    .nav .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+    .nav__name { font: 600 20px/1 var(--serif); text-decoration: none; letter-spacing: -.01em; }
+    .nav__name span { color: var(--accent); }
+    .nav__links { display: flex; gap: 22px; margin-left: auto; }
+    .nav__links a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--ink-2); }
+    .nav__links a:hover, .nav__links a[aria-current="true"] { color: var(--ink); }
+    .nav__links a[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .nav .btn { padding: 9px 16px; font-size: 14px; }
+    @media (max-width: 860px) { .nav__links { display: none; } .nav .btn { margin-left: auto; } }
+
+    /* ----------------------------- hero ---------------------------- */
+    .hero { padding: 56px 0 72px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+    .hero__hi { display: inline-block; font-size: 19px; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(44px, 6vw, 76px); }
+    .hero__role { font: italic 500 clamp(20px, 2.2vw, 26px)/1.3 var(--serif); color: var(--accent-deep); margin: 10px 0 0; }
+    .hero__lede strong { color: var(--ink); font-weight: 600; }
+    .hero__lede { font-size: 18px; color: var(--ink-2); margin: 22px 0 0; max-width: 34em; }
+    .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px 34px; margin: 28px 0 0; padding: 0; }
+    .facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); font-weight: 600; }
+    .facts dd { margin: 4px 0 0; font-weight: 600; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    .hero__photo { position: relative; }
+    .hero__photo figure {
+      margin: 0; background: #fff; padding: 14px 14px 18px; border-radius: 8px; transform: rotate(2deg);
+      box-shadow: 0 24px 50px -20px rgba(var(--shadow-rgb), .45);
+    }
+    .hero__photo img { width: 100%; aspect-ratio: 16/11; object-fit: cover; border-radius: 3px; }
+    .hero__photo figcaption { font: 700 15px/1.3 var(--hand); color: var(--orange-text); margin: 14px 4px 0; }
+    .hero__photo figcaption::before { content: "// "; opacity: .6; }
+    .hero__photo::before {
+      content: ""; position: absolute; inset: -18px 30px 30px -18px; z-index: -1;
+      background: var(--accent); border-radius: 28px; transform: rotate(-3deg);
+    }
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+      .hero__photo { max-width: 520px; margin: 0 auto; width: 92%; }
+      .facts { grid-template-columns: repeat(2, auto); }
     }
 
-    :where(a, button, input, [tabindex]):focus-visible {
-      outline: 3px solid var(--color-accent1);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
+    /* --------------------------- layout ---------------------------- */
+    main { padding-bottom: 100px; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+    @media (max-width: 960px) { .cols { grid-template-columns: 1fr; gap: 0; } }
+    section.block { padding-top: 64px; }
+    .block__head { display: flex; align-items: baseline; gap: 14px; padding-bottom: 14px; margin-bottom: 30px; border-bottom: 1.5px solid var(--ink); }
+    .block__head h2 { font-size: 32px; }
+    .block__head .count { font: italic 500 18px var(--serif); color: var(--accent-deep); }
+    .head-note { font: italic 500 17px/1.2 var(--serif); color: var(--ink-3); }
 
-    .skip-link {
-      position: absolute;
-      left: .75rem;
-      top: -100px;
-      z-index: 200;
-      background: #fff;
-      color: var(--color-accent1);
-      padding: .6rem 1rem;
-      border-radius: .5rem;
-      font-weight: 600;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
-      transition: top .15s ease;
+    /* -------------------------- timeline --------------------------- */
+    .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
+    .entry { position: relative; padding: 0 0 34px 40px; }
+    .entry:last-child { padding-bottom: 0; }
+    .entry::before {
+      content: ""; position: absolute; left: -3px; top: 4px; width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box;
+      background: var(--paper); border: 3px solid var(--accent);
     }
-    .skip-link:focus { top: .75rem; }
+    .entry--now::before { background: var(--accent); }
+    .entry__when { font: 600 13px/1 var(--sans); color: var(--accent-deep); letter-spacing: .02em; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .entry__when .pill { font: 600 11.5px/1 var(--sans); padding: 5px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); letter-spacing: .04em; text-transform: uppercase; }
+    .entry h3 { font-size: 23px; margin: 8px 0 4px; }
+    .entry h3 a { text-decoration: none; }
+    .entry h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+    .entry__role { font-weight: 600; color: var(--ink-2); font-size: 15.5px; }
+    .entry p { margin: 10px 0 0; color: var(--ink-body); font-size: 16px; }
+    .entry p a, .inline-link { color: var(--accent-deep); font-weight: 600; text-underline-offset: 3px; }
 
-    /* ------------------------------ nav ------------------------------ */
-    .site-nav {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 100;
-      height: var(--nav-h);
-      background: rgba(255, 255, 255, .92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(15, 23, 42, .08);
-      transform: translateY(-100%);
-      transition: transform .25s ease;
-    }
-    .site-nav[data-visible="true"] { transform: translateY(0); }
-    .site-nav__inner {
-      max-width: 80rem;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 1rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .site-nav__links {
-      display: flex;
-      gap: .25rem;
-      flex: 1 1 auto;
-      min-width: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .site-nav__links::-webkit-scrollbar { display: none; }
-    .site-nav__link {
-      position: relative;
-      flex: 0 0 auto;
-      padding: .45rem .7rem;
-      font-size: .85rem;
-      color: #475569;
-      border-radius: .5rem;
-      white-space: nowrap;
-    }
-    .site-nav__link:hover { background: rgba(15, 23, 42, .05); color: #0f172a; }
-    .site-nav__link::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: .15rem;
-      width: .45rem;
-      height: .38rem;
-      translate: -50% 0;
-      clip-path: polygon(50% 0, 0 100%, 100% 100%);
-      background: var(--color-accent1);
-      opacity: 0;
-      transition: opacity .15s ease;
-    }
-    .site-nav__link[aria-current="true"] { color: #0f172a; font-weight: 600; }
-    .site-nav__link[aria-current="true"]::before { opacity: 1; }
+    /* --------------------------- cards ----------------------------- */
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow); }
+    .card + .card { margin-top: 18px; }
+    .card h3 { font-size: 21px; }
+    .card__sub { font-size: 14.5px; color: var(--ink-3); margin: 4px 0 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-size: 13.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); }
+    .tag--strong { background: var(--ink); color: #fff; }
 
-    .hero-clip { clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%); }
-    .footer-clip { clip-path: polygon(0 0, 100% 15%, 100% 100%, 0 100%); }
+    .pairs { margin: 0; display: grid; gap: 14px; }
+    .pairs div { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: start; }
+    .pairs dt { font: 700 13.5px/1.5 var(--hand); color: var(--orange-text); }
+    .pairs dd { margin: 0; color: var(--ink-body); font-size: 15.5px; }
 
-    .entry {
-      background: #fff;
-      border-radius: .75rem;
-      padding: 1rem 1.15rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, .08), 0 6px 18px rgba(15, 23, 42, .05);
-    }
-    .entry a.url { color: var(--color-accent1); text-decoration: underline; text-underline-offset: 3px; }
+    .langs { margin: 0; display: grid; gap: 16px; }
+    .lang { display: grid; grid-template-columns: 78px 1fr 60px; gap: 14px; align-items: center; }
+    .lang dt { font-weight: 600; }
+    .lang dd { margin: 0; }
+    .bar { height: 8px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
+    .bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+    .lang .lvl { text-align: right; color: var(--ink-3); font-size: 14px; font-weight: 600; }
 
-    .tag {
-      display: inline-block;
-      font-size: .7rem;
-      font-weight: 600;
-      padding: .2rem .6rem;
-      border-radius: 999px;
-      background: var(--color-accent1);
-      color: #fff;
-      white-space: nowrap;
-    }
-    .tag--muted { background: #e2e8f0; color: #334155; }
+    .polaroid { margin: 22px 0 0; background: #fff; padding: 12px 12px 16px; border-radius: 6px; box-shadow: 0 14px 30px -14px rgba(var(--shadow-rgb), .35); }
+    .polaroid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center; border-radius: 3px; }
+    .polaroid figcaption { font: 700 14px/1.4 var(--hand); color: var(--orange-text); margin: 12px 4px 0; }
+    .polaroid figcaption::before { content: "// "; opacity: .6; }
 
-    .media-frame {
-      background: color-mix(in srgb, var(--color-accent1) 22%, #e2e8f0);
-      overflow: hidden;
-    }
-    .media-frame img { width: 100%; height: 100%; object-fit: cover; }
+    /* ---------------------------- footer --------------------------- */
+    .footer { background: var(--ink); color: #fff; padding: 90px 0 40px; }
+    .footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+    .footer .hand { color: var(--sun); font-size: 20px; display: inline-block; margin-bottom: 14px; }
+    .footer h2 { font-size: clamp(36px, 5vw, 64px); }
+    .footer p { font-size: 18px; opacity: .92; max-width: 30em; }
+    .footer__mail { display: inline-block; font: 600 clamp(20px, 2.6vw, 30px)/1.2 var(--serif); color: #fff; text-decoration: none; border-bottom: 2px solid var(--lavender); padding-bottom: 4px; margin-top: 10px; }
+    .footer__ways { display: grid; gap: 12px; justify-items: start; }
+    .footer__ways a { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px; background: #ffffff1a; color: #fff; }
+    .footer__ways a:hover { background: var(--accent-deep); }
+    .footer__ways svg { width: 18px; height: 18px; }
+    .footer__base { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 14px; opacity: .85; border-top: 1px solid #ffffff44; padding-top: 22px; margin-top: 40px; }
+    @media (max-width: 760px) { .footer .wrap { grid-template-columns: 1fr; } }
 
-    .level-bar { height: .4rem; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
-    .level-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--color-accent1); }
 
-    /* --------------------------- print / PDF -------------------------- */
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+    /* ---------------------------- print ---------------------------- */
     @media print {
-      @page { margin: 14mm; }
-      html { scroll-behavior: auto; }
-      body { background: #fff !important; }
-      .site-nav, .skip-link, .no-print { display: none !important; }
-      .hero-clip, .footer-clip { clip-path: none !important; }
-      header, footer { color: #0f172a !important; }
-      #hero, #footer { background: #fff !important; border-bottom: 2px solid #cbd5e1; }
-      .entry { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
-      section { break-inside: avoid; }
-      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .7em; color: #64748b; word-break: break-all; }
+      @page { size: A4; margin: 14mm 14mm 16mm; }
+      body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
+      body::before, .nav, .no-print, .footer, .hero__photo::before { display: none !important; }
+      .wrap { max-width: none; padding: 0; }
+      .hero { padding: 0 0 6mm; }
+      .hero .wrap { grid-template-columns: 1fr 62mm; gap: 10mm; }
+      .hero__hi { display: none; }
+      .hero h1 { font-size: 30pt; }
+      .hero__role { font-size: 14pt; margin-top: 2mm; }
+      .hero__lede { font-size: 10.5pt; margin-top: 4mm; }
+      .facts { margin-top: 5mm; gap: 2mm 8mm; }
+      .hero__photo figure { transform: none; box-shadow: none; padding: 0; }
+      .hero__photo figcaption { display: none; }
+      .print-contact { display: block !important; margin-top: 4mm; font-size: 10pt; }
+      .cols { grid-template-columns: 1.3fr 1fr; gap: 10mm; }
+      section.block { padding-top: 6mm; break-inside: auto; }
+      .block__head { margin-bottom: 4mm; padding-bottom: 2mm; break-after: avoid; page-break-after: avoid; }
+      .block__head h2 { font-size: 15pt; }
+      .entry { padding: 0 0 4mm 7mm; break-inside: avoid; }
+      .entry::before { left: 0; width: 9px; height: 9px; border-width: 2px; top: 5px; }
+      .timeline::before { left: 3.5px; }
+      .entry h3 { font-size: 12.5pt; margin: 1mm 0; }
+      .entry p { font-size: 10pt; margin-top: 1.5mm; }
+      .card { box-shadow: none; padding: 4mm 5mm; border-radius: 3mm; break-inside: avoid; }
+      .card + .card { margin-top: 3mm; }
+      .polaroid { display: none; }
+      a { text-decoration: none; }
     }
+    .print-contact { display: none; }
   </style>
 </head>
 
-<body class="antialiased text-slate-800 bg-slate-50">
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <nav id="siteNav" class="site-nav no-print" data-visible="false" aria-label="Resume sections">
-    <div class="site-nav__inner">
-      <a href="../projects/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-900 flex-none">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m14 6-6 6 6 6" />
-        </svg>
-        Portfolio
-      </a>
-      <div class="site-nav__links">
-        <a class="site-nav__link" href="#experience" data-target="experience">Experience</a>
-        <a class="site-nav__link" href="#skills" data-target="skills">Skills</a>
-        <a class="site-nav__link" href="#education" data-target="education">Education</a>
-        <a class="site-nav__link" href="#about" data-target="about">About me</a>
+<body>
+  <nav class="nav no-print" id="nav">
+    <div class="wrap">
+      <a class="nav__name" href="../">Jarne Beaufays<span>.</span></a>
+      <div class="nav__links">
+        <a href="../">Portfolio</a>
+        <a href="#experience" data-target="experience">Experience</a>
+        <a href="#education" data-target="education">Education</a>
+        <a href="#skills" data-target="skills">Skills</a>
+        <a href="#outside" data-target="outside">Outside work</a>
       </div>
-      <button type="button" id="printBtn"
-        class="flex-none inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold text-white"
-        style="background: var(--color-accent1);">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-          <path d="M6 14h12v7H6z" />
-        </svg>
+      <button class="btn btn--primary" type="button" data-print>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
         Save as PDF
       </button>
     </div>
   </nav>
 
-  <!-- ============================== Hero ============================== -->
-  <header class="relative text-white">
-    <div id="hero" class="hero-clip" style="background: var(--color-accent1);">
-      <div class="max-w-7xl mx-auto px-6 pt-10 pb-24">
-        <a href="../projects/"
-          class="no-print inline-flex items-center gap-2 mb-8 text-white/90 hover:text-white hover:underline text-sm font-medium">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m14 6-6 6 6 6" />
-          </svg>
-          Back to portfolio
-        </a>
-
-        <div class="grid lg:grid-cols-2 gap-10 items-center">
-          <div>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">Jarne Beaufays</h1>
-            <p class="mt-2 text-lg opacity-95">Project manager &amp; game programmer at PreviewLabs</p>
-            <p class="mt-5 text-sm sm:text-base opacity-90 leading-relaxed max-w-prose">
-              I'm a game programmer who blends technical skill with a social spark. Whether I'm working, gaming,
-              or catching up with friends, I bring energy, creativity and a people-first mindset.
-              My first employer once called me a “social nerd” — I've been owning it ever since.
-            </p>
-
-            <!-- quick facts: the things a recruiter checks first -->
-            <dl class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 text-sm max-w-xl">
-              <div>
-                <dt class="opacity-75">Based in</dt>
-                <dd class="font-semibold mt-0.5">Belgium</dd>
-              </div>
-              <div>
-                <dt class="opacity-75">Experience</dt>
-                <dd class="font-semibold mt-0.5">5 years</dd>
-              </div>
-              <div>
-                <dt class="opacity-75">Main stack</dt>
-                <dd class="font-semibold mt-0.5">Unity, C#</dd>
-              </div>
-              <div>
-                <dt class="opacity-75">Languages</dt>
-                <dd class="font-semibold mt-0.5">NL, EN, FR</dd>
-              </div>
-            </dl>
-
-            <div class="mt-7 flex flex-wrap gap-3 no-print">
-              <a href="mailto:j.beaufays@outlook.com"
-                class="inline-flex items-center gap-2 bg-white hover:bg-white/90 font-semibold py-2.5 px-4 rounded-lg text-sm"
-                style="color: var(--color-accent1);">
-                j.beaufays@outlook.com
-              </a>
-              <a href="https://www.linkedin.com/in/jarne-beaufays-404153152" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 font-semibold py-2.5 px-4 rounded-lg text-sm text-white">
-                LinkedIn
-              </a>
-            </div>
-          </div>
-
-          <div class="media-frame w-full rounded-xl shadow-lg" style="aspect-ratio: 16/9; outline: 8px solid #fff;">
-            <img src="../assets/images/resume/hero.jpg" alt="Jarne presenting at a game development event" />
-          </div>
+  <!-- ================================ HERO =============================== -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="hand hero__hi">Resume</span>
+        <h1>Jarne Beaufays</h1>
+        <p class="hero__role">Game programmer &amp; project manager</p>
+        <p class="hero__lede">
+          I'm a game programmer who blends <strong>technical skill</strong> with a <strong>social spark</strong>. Whether I'm working, gaming,
+          or catching up with friends, I bring energy, creativity and a people-first mindset.
+          <br /><br />
+          I also bring experience in sales, executive assistant tasks, event organisation and other
+          areas of the business world.
+        </p>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Amsterdam, NL</dd></div>
+          <div><dt>Experience</dt><dd>5 years</dd></div>
+          <div><dt>Main stack</dt><dd>Unity, C#</dd></div>
+          <div><dt>Languages</dt><dd>NL, EN, FR</dd></div>
+        </dl>
+        <p class="print-contact">j.beaufays@outlook.com · linkedin.com/in/jarne-beaufays-404153152 · jarnebeaufays.com</p>
+        <div class="hero__actions no-print">
+          <a class="btn btn--primary" href="mailto:j.beaufays@outlook.com">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v.32l-10 5.6-10-5.6V5.5Zm0 2.6V18.5A1.5 1.5 0 0 0 3.5 20h17a1.5 1.5 0 0 0 1.5-1.5V8.1l-9.51 5.33a1 1 0 0 1-.98 0L2 8.1Z"/></svg>
+            j.beaufays@outlook.com
+          </a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/jarne-beaufays-404153152" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.65h.05A4.17 4.17 0 0 1 16.6 8.7c4 0 4.74 2.5 4.74 5.76V21h-4v-5.65c0-1.35-.02-3.08-1.9-3.08-1.9 0-2.19 1.46-2.19 2.98V21H9V9Z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn btn--ghost" href="../">See my projects</a>
         </div>
+      </div>
+      <div class="hero__photo">
+        <figure>
+          <img src="../assets/images/resume/hero.jpg" alt="Jarne presenting at a game development event" />
+          <figcaption>Hey, this is me!</figcaption>
+        </figure>
       </div>
     </div>
   </header>
 
-  <!-- ============================== Main ============================== -->
-  <main id="main" class="max-w-7xl mx-auto px-6 py-10">
-    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)] gap-10 lg:gap-14">
-
-      <!-- ------------------------- left column ------------------------ -->
-      <div class="space-y-14">
-
-        <section id="experience" class="scroll-mt-28">
-          <h2 class="text-2xl font-semibold mb-4">Industry experience</h2>
-          <div class="space-y-3">
-
-            <article class="entry">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-1.5">
-                <h3 class="text-base font-semibold">
-                  <a href="https://previewlabs.com/" target="_blank" rel="noopener noreferrer" class="url">PreviewLabs</a>
-                  — Project Manager
-                </h3>
-                <span class="tag">2026 – now</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-700">
-                After three years of programming I stepped up as a Project Manager, while still supporting the sales
-                and executive assistant departments.
-              </p>
-            </article>
-
-            <article class="entry">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-1.5">
-                <h3 class="text-base font-semibold">
-                  <a href="https://previewlabs.com/" target="_blank" rel="noopener noreferrer" class="url">PreviewLabs</a>
-                  — Game Prototype Programmer
-                </h3>
-                <span class="tag">2023 – 2026</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-700">
-                Rapid prototyping for a wide range of clients and technologies, including Yale and Activision Blizzard
-                Media. I also supported the project management, sales and executive assistant departments.
-                There's more in
-                <a href="https://previewlabs.com/meet-the-team-jarne-beaufays/" target="_blank"
-                  rel="noopener noreferrer" class="url">this team profile</a>.
-              </p>
-            </article>
-
-            <article class="entry">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-1.5">
-                <h3 class="text-base font-semibold">
-                  <a href="https://ulia.be/" target="_blank" rel="noopener noreferrer" class="url">ULIA</a>
-                  — Game Programmer
-                </h3>
-                <span class="tag">2021 – 2022</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-700">
-                Where I started my career, contributing to the company's first projects and representing them at events.
-              </p>
-            </article>
-          </div>
-
-          <p class="mt-4 text-sm text-slate-600 no-print">
-            <a href="../projects/" class="url font-medium">See the projects behind these roles →</a>
-          </p>
+  <!-- ================================ MAIN =============================== -->
+  <main>
+    <div class="wrap cols">
+      <!-- ------------------------- left column ------------------------- -->
+      <div>
+        <section class="block" id="experience">
+          <div class="block__head"><h2>Industry experience</h2></div>
+          <ol class="timeline">
+            <li class="entry">
+              <div class="entry__when">2026</div>
+              <h3><a href="https://previewlabs.com/" target="_blank" rel="noopener noreferrer">PreviewLabs</a></h3>
+              <div class="entry__role">Project Manager</div>
+              <p>After three years of programming I stepped up as a Project Manager, while still supporting the sales and executive assistant departments.</p>
+            </li>
+            <li class="entry">
+              <div class="entry__when">2023 – 2026</div>
+              <h3><a href="https://previewlabs.com/" target="_blank" rel="noopener noreferrer">PreviewLabs</a></h3>
+              <div class="entry__role">Game Prototype Programmer</div>
+              <p>Rapid prototyping for a wide range of clients and technologies, including Yale and Activision Blizzard Media. I also supported the project management, sales and executive assistant departments. <a href="https://previewlabs.com/meet-the-team-jarne-beaufays/" target="_blank" rel="noopener noreferrer">More here</a>.</p>
+            </li>
+            <li class="entry">
+              <div class="entry__when">2021 – 2022</div>
+              <h3><a href="https://ulia.be/" target="_blank" rel="noopener noreferrer">ULIA</a></h3>
+              <div class="entry__role">Game Programmer</div>
+              <p>Where I started my career, contributing to the company's first projects and representing them at events.</p>
+            </li>
+          </ol>
         </section>
 
-        <section id="education" class="scroll-mt-28">
-          <h2 class="text-2xl font-semibold mb-4">Education</h2>
-          <div class="space-y-3">
-
-            <article class="entry">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-1.5">
-                <h3 class="text-base font-semibold">
-                  <a href="https://www.digitalartsandentertainment.be/" target="_blank" rel="noopener noreferrer"
-                    class="url">Howest</a> — Digital Arts and Entertainment
-                </h3>
-                <span class="tag">2018 – 2021</span>
-                <span class="tag tag--muted">Bachelor</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-700">
-                Bachelor in Game Development, graduated cum laude, from a school known for its award-winning games
-                education. I still return occasionally to recruit interns and catch up with old friends.
-              </p>
-            </article>
-
-            <article class="entry">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-1.5">
-                <h3 class="text-base font-semibold">
-                  <a href="https://sintlodewijkantwerpen.be/" target="_blank" rel="noopener noreferrer"
-                    class="url">Sint-Lodewijk</a> — Computer Science
-                </h3>
-                <span class="tag">2016 – 2018</span>
-                <span class="tag tag--muted">Secondary</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-700">
-                I'd wanted to code since childhood but didn't know where to start; transferring here answered that.
-                Graduated cum laude with two annual awards: one for Uitmuntendheid (Excellence) and one for my
-                Geïntegreerde Proef (thesis).
-              </p>
-            </article>
-
-            <article class="entry">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-1.5">
-                <h3 class="text-base font-semibold">
-                  <a href="https://www.kla.be/" target="_blank" rel="noopener noreferrer" class="url">KLA</a>
-                  — General Sciences
-                </h3>
-                <span class="tag">2012 – 2016</span>
-                <span class="tag tag--muted">Secondary</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-700">
-                Four years of general sciences before I realised it wasn't the right fit and moved to an IT track.
-              </p>
-            </article>
-          </div>
+        <section class="block" id="education">
+          <div class="block__head"><h2>Education</h2></div>
+          <ol class="timeline">
+            <li class="entry">
+              <div class="entry__when">2018 – 2021 <span class="pill">Bachelor</span></div>
+              <h3><a href="https://www.digitalartsandentertainment.be/" target="_blank" rel="noopener noreferrer">Howest</a></h3>
+              <div class="entry__role">Digital Arts and Entertainment</div>
+              <p>Bachelor in Game Development, graduated cum laude, from a school known for its award-winning games education. I still return occasionally to recruit interns and catch up with old friends.</p>
+            </li>
+            <li class="entry">
+              <div class="entry__when">2016 – 2018 <span class="pill">Secondary</span></div>
+              <h3><a href="https://sintlodewijkantwerpen.be/" target="_blank" rel="noopener noreferrer">Sint-Lodewijk</a></h3>
+              <div class="entry__role">Computer Science</div>
+              <p>I'd wanted to code since childhood but didn't know where to start; transferring here answered that. Graduated cum laude with two annual awards: one for Uitmuntendheid (Excellence) and one for my Geïntegreerde Proef (thesis).</p>
+            </li>
+            <li class="entry">
+              <div class="entry__when">2012 – 2016 <span class="pill">Secondary</span></div>
+              <h3><a href="https://www.kla.be/" target="_blank" rel="noopener noreferrer">KLA</a></h3>
+              <div class="entry__role">General Sciences</div>
+              <p>Four years of general sciences before I realised I found more joy in tech and moved to an IT track.</p>
+            </li>
+          </ol>
         </section>
 
-        <section id="student-work" class="scroll-mt-28">
-          <h2 class="text-2xl font-semibold mb-4">Student jobs</h2>
-          <div class="space-y-3">
-
-            <article class="entry">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-1.5">
-                <h3 class="text-base font-semibold">City of Ghent, 3D Team — Game Programmer</h3>
-                <span class="tag">2021</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-700">
-                Started during my DAE internship and briefly continued part-time after graduation, until city budget
-                cuts ended the role.
-              </p>
-            </article>
-
-            <article class="entry">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-1.5">
-                <h3 class="text-base font-semibold">
-                  <a href="https://intense.be" target="_blank" rel="noopener noreferrer" class="url">Intense</a>
-                  — High Ropes Course Instructor
-                </h3>
-                <span class="tag">2018 – 2022</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-700">
-                Guided groups of kids and adults on obstacle courses up to 24 m high, keeping everyone safe while they
-                had fun.
-              </p>
-            </article>
-
-            <article class="entry">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-1.5">
-                <h3 class="text-base font-semibold">MediaMarkt, Colruyt, Outfort, Progreso</h3>
-                <span class="tag">2015 – 2018</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-700">
-                I've been working student jobs since I was 15, including a stint at Progreso, an HR software company.
-              </p>
-            </article>
-          </div>
+        <section class="block" id="student-work">
+          <div class="block__head"><h2>Student jobs</h2></div>
+          <ol class="timeline">
+            <li class="entry">
+              <div class="entry__when">2021</div>
+              <h3><a href="https://stad.gent/" target="_blank" rel="noopener noreferrer">City of Ghent, 3D Team</a></h3>
+              <div class="entry__role">Game Programmer</div>
+              <p>Started during my DAE internship and briefly continued part-time after graduation, until city budget cuts ended the role.</p>
+            </li>
+            <li class="entry">
+              <div class="entry__when">2018 – 2022</div>
+              <h3><a href="https://intense.be/" target="_blank" rel="noopener noreferrer">Intense</a></h3>
+              <div class="entry__role">High Ropes Course Instructor</div>
+              <p>Guided groups of kids and adults on obstacle courses up to 24 m high, keeping everyone safe while they had fun.</p>
+            </li>
+            <li class="entry">
+              <div class="entry__when">2015 – 2018</div>
+              <h3><a href="https://www.mediamarkt.be/" target="_blank" rel="noopener noreferrer">MediaMarkt</a>, <a href="https://www.colruyt.be/" target="_blank" rel="noopener noreferrer">Colruyt</a>, <a href="https://outfort.com/" target="_blank" rel="noopener noreferrer">Outfort</a>, <a href="https://progresohrsoftware.be/" target="_blank" rel="noopener noreferrer">Progreso</a></h3>
+              <div class="entry__role">Various student jobs</div>
+              <p>I've been working student jobs since I was 15, including a stint at Progreso, an HR software company.</p>
+            </li>
+          </ol>
         </section>
       </div>
 
-      <!-- ------------------------ right column ------------------------ -->
-      <div class="space-y-14">
-
-        <section id="skills" class="scroll-mt-28">
-          <h2 class="text-2xl font-semibold mb-4">Skills</h2>
-          <div class="space-y-3">
-
-            <article class="entry">
-              <h3 class="text-base font-semibold">Daily, in production</h3>
-              <p class="text-sm text-slate-600 mt-1 mb-3">What I reach for on almost every project.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="tag">Unity</span>
-                <span class="tag">C#</span>
-              </div>
-            </article>
-
-            <article class="entry">
-              <h3 class="text-base font-semibold">Used on real projects</h3>
-              <p class="text-sm text-slate-600 mt-1 mb-3">Applied in production or academic work, comfortable picking
-                any of these back up.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="tag tag--muted">Unreal Engine</span>
-                <span class="tag tag--muted">C++</span>
-                <span class="tag tag--muted">SQL</span>
-                <span class="tag tag--muted">JavaScript</span>
-                <span class="tag tag--muted">HTML</span>
-                <span class="tag tag--muted">CSS</span>
-              </div>
-            </article>
-
-            <article class="entry">
-              <h3 class="text-base font-semibold">Side projects</h3>
-              <p class="text-sm text-slate-600 mt-1 mb-3">Practical experience outside of client work.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="tag tag--muted">PHP</span>
-                <span class="tag tag--muted">Python</span>
-              </div>
-            </article>
-
-            <article class="entry">
-              <h3 class="text-base font-semibold mb-3">Beyond code</h3>
-              <dl class="space-y-3 text-sm">
-                <div class="grid grid-cols-[6rem_1fr] gap-3 items-start">
-                  <dt><span class="tag">Social</span></dt>
-                  <dd class="text-slate-700">Outgoing, comfortable presenting to a room, and I connect by listening and
-                    relating to people's stories.</dd>
-                </div>
-                <div class="grid grid-cols-[6rem_1fr] gap-3 items-start">
-                  <dt><span class="tag">Hardware</span></dt>
-                  <dd class="text-slate-700">Hands-on with tech, from building PCs to wiring up AV setups.</dd>
-                </div>
-                <div class="grid grid-cols-[6rem_1fr] gap-3 items-start">
-                  <dt><span class="tag">Software</span></dt>
-                  <dd class="text-slate-700">Office, Google Workspace, GIMP and video editing. I lean on LLMs to get up
-                    to speed on unfamiliar problems quickly.</dd>
-                </div>
-              </dl>
-            </article>
+      <!-- ------------------------- right column ------------------------ -->
+      <div>
+        <section class="block" id="skills">
+          <div class="block__head"><h2>Skills</h2><span class="head-note">(learned by hand, before AI)</span></div>
+          <div class="card">
+            <h3>Daily, in production</h3>
+            <p class="card__sub">What I reach for on almost every project.</p>
+            <div class="tags"><span class="tag tag--strong">Unity</span><span class="tag tag--strong">C#</span></div>
+          </div>
+          <div class="card">
+            <h3>Used on real projects</h3>
+            <p class="card__sub">Applied in production or academic work, comfortable picking any of these back up.</p>
+            <div class="tags"><span class="tag">Unreal Engine</span><span class="tag">C++</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">PHP</span><span class="tag">Python</span></div>
+          </div>
+          <div class="card">
+            <h3>Beyond code</h3>
+            <p class="card__sub">The things that don't fit in a tag.</p>
+            <dl class="pairs">
+              <div><dt>Social</dt><dd>Outgoing, comfortable presenting to a room, and I connect by listening and relating to people's stories.</dd></div>
+              <div><dt>Hardware</dt><dd>Hands-on with tech, from building PCs to wiring up AV setups.</dd></div>
+              <div><dt>Software</dt><dd>Office, Google Workspace, GIMP and video editing. I lean on LLMs to get up to speed on unfamiliar problems quickly.</dd></div>
+            </dl>
           </div>
         </section>
 
-        <section id="languages" class="scroll-mt-28">
-          <h2 class="text-2xl font-semibold mb-4">Languages</h2>
-          <article class="entry">
-            <dl class="space-y-4 text-sm">
-              <div class="grid grid-cols-[5rem_1fr_3.5rem] gap-3 items-center">
-                <dt class="font-semibold">Dutch</dt>
-                <dd class="level-bar"><span style="width:100%"></span></dd>
-                <dd class="text-right text-slate-600">Native</dd>
-              </div>
-              <div class="grid grid-cols-[5rem_1fr_3.5rem] gap-3 items-center">
-                <dt class="font-semibold">English</dt>
-                <dd class="level-bar"><span style="width:90%"></span></dd>
-                <dd class="text-right text-slate-600">C1</dd>
-              </div>
-              <div class="grid grid-cols-[5rem_1fr_3.5rem] gap-3 items-center">
-                <dt class="font-semibold">French</dt>
-                <dd class="level-bar"><span style="width:40%"></span></dd>
-                <dd class="text-right text-slate-600">A2</dd>
-              </div>
+        <section class="block" id="languages">
+          <div class="block__head"><h2>Languages</h2></div>
+          <div class="card">
+            <dl class="langs">
+              <div class="lang"><dt>Dutch</dt><dd><div class="bar"><span style="width:100%"></span></div></dd><dd class="lvl">Native</dd></div>
+              <div class="lang"><dt>English</dt><dd><div class="bar"><span style="width:90%"></span></div></dd><dd class="lvl">C1</dd></div>
+              <div class="lang"><dt>French</dt><dd><div class="bar"><span style="width:40%"></span></div></dd><dd class="lvl">A2</dd></div>
             </dl>
-          </article>
+          </div>
         </section>
 
-        <section id="about" class="scroll-mt-28">
-          <h2 class="text-2xl font-semibold mb-4">Outside work</h2>
-          <article class="entry">
-            <dl class="space-y-3 text-sm">
-              <div class="grid grid-cols-[6rem_1fr] gap-3 items-start">
-                <dt><span class="tag">3D printing</span></dt>
-                <dd class="text-slate-700">Mostly miniatures, handy tools and trophies — a few of them printed
-                  professionally.</dd>
-              </div>
-              <div class="grid grid-cols-[6rem_1fr] gap-3 items-start">
-                <dt><span class="tag">Gaming</span></dt>
-                <dd class="text-slate-700">Fighting zombie hordes, or brawling as Darius on Summoner's Rift.</dd>
-              </div>
-              <div class="grid grid-cols-[6rem_1fr] gap-3 items-start">
-                <dt><span class="tag">Sports</span></dt>
-                <dd class="text-slate-700">If I didn't come on foot, I rolled in on my longboard or skates — maybe even
-                  by zipline.</dd>
-              </div>
-              <div class="grid grid-cols-[6rem_1fr] gap-3 items-start">
-                <dt><span class="tag">Travel</span></dt>
-                <dd class="text-slate-700">For work and for fun. I've organised intercontinental trips for groups of up
-                  to 15 people.</dd>
-              </div>
+        <section class="block" id="outside">
+          <div class="block__head"><h2>Outside work</h2></div>
+          <div class="card">
+            <dl class="pairs">
+              <div><dt>3D printing</dt><dd>Mostly miniatures, handy tools and trophies, a few of them printed professionally.</dd></div>
+              <div><dt>Gaming</dt><dd>Fighting zombie hordes, or brawling as Darius on Summoner's Rift.</dd></div>
+              <div><dt>Sports</dt><dd>If I didn't come on foot, I rolled in on my longboard or skates, maybe even by zipline.</dd></div>
+              <div><dt>Travel</dt><dd>For work and for fun. I've organised intercontinental trips for groups of up to 15 people.</dd></div>
             </dl>
-          </article>
-
-          <figure class="mt-5">
-            <div class="media-frame rounded-xl" style="aspect-ratio: 3/2;">
-              <img src="../assets/images/resume/resume.jpeg"
-                alt="Jarne on a zipline course, one of the high ropes setups he used to instruct" loading="lazy" />
-            </div>
+          </div>
+          <figure class="polaroid">
+            <img src="../assets/images/resume/ropes-course.jpg" alt="Selfie of Jarne with a group in helmets and harnesses on top of a high ropes course" loading="lazy" />
+            <figcaption>On one of the ropes courses I used to instruct</figcaption>
           </figure>
         </section>
       </div>
     </div>
   </main>
 
-  <footer class="relative text-white mt-16">
-    <div id="footer" class="footer-clip" style="background: var(--color-accent1);">
-      <div class="max-w-7xl mx-auto px-6 pt-20 pb-10">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p class="text-lg font-semibold">Let's talk — I'm always up for a chat.</p>
-          <div class="flex gap-3 no-print">
-            <a href="mailto:j.beaufays@outlook.com" class="bg-white py-2.5 px-4 rounded-lg font-semibold text-sm"
-              style="color: var(--color-accent1);">Email me</a>
-            <a href="../projects/"
-              class="bg-white/20 hover:bg-white/30 py-2.5 px-4 rounded-lg font-semibold text-sm text-white">Portfolio</a>
-          </div>
-        </div>
-        <div class="mt-8 text-sm opacity-90">&copy; <span data-year>2026</span> Jarne Beaufays</div>
+  <!-- =============================== FOOTER ============================== -->
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div>
+        <span class="hand">Let's talk!</span>
+        <h2>Always up for a chat.</h2>
+        <p>About a role, a project, a jam you're organising, or anything on this page.</p>
+        <a class="footer__mail" href="mailto:j.beaufays@outlook.com">j.beaufays@outlook.com</a>
+      </div>
+      <div class="footer__ways">
+        <a href="https://www.linkedin.com/in/jarne-beaufays-404153152" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.65h.05A4.17 4.17 0 0 1 16.6 8.7c4 0 4.74 2.5 4.74 5.76V21h-4v-5.65c0-1.35-.02-3.08-1.9-3.08-1.9 0-2.19 1.46-2.19 2.98V21H9V9Z"/></svg>
+          Connect on LinkedIn
+        </a>
+        <a href="../">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 4v16"/></svg>
+          See my projects
+        </a>
+        <button class="btn" type="button" data-print style="color:#fff;border-color:#ffffff55">Save as PDF</button>
+      </div>
+      <div class="footer__base">
+        <span>&copy; <span id="year">2026</span> Jarne Beaufays</span>
+        <a href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
+
   <script>
     (function () {
       "use strict";
-      const $ = s => document.querySelector(s);
+      document.getElementById("year").textContent = new Date().getFullYear();
 
-      document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+      /* The browser's own print-to-PDF keeps real, selectable text and working links. */
+      document.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => window.print()));
 
-      document.querySelectorAll("img").forEach(img =>
-        img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }));
+      const nav = document.getElementById("nav");
+      addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
 
-      /* The browser's own print-to-PDF beats a client-side PDF library:
-         real text, real links, selectable and searchable. */
-      $("#printBtn").addEventListener("click", () => window.print());
-
-      /* sticky nav */
-      const nav = $("#siteNav");
-      const sentinel = document.createElement("div");
-      sentinel.style.cssText = "position:absolute;top:50vh;height:1px;width:1px;";
-      document.body.prepend(sentinel);
-      new IntersectionObserver(([e]) => {
-        nav.dataset.visible = String(!e.isIntersecting && e.boundingClientRect.top < 0);
-      }, { threshold: 0 }).observe(sentinel);
-
-      /* active section marker */
-      const links = [...document.querySelectorAll(".site-nav__link")];
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          links.forEach(l => l.setAttribute("aria-current", String(l.dataset.target === entry.target.id)));
-        });
-      }, { rootMargin: "-20% 0px -70% 0px" });
+      /* underline the section you're reading in the nav */
+      const links = [...document.querySelectorAll(".nav__links [data-target]")];
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(l => l.setAttribute("aria-current", String(l.dataset.target === e.target.id)));
+      }), { rootMargin: "-25% 0px -65% 0px" });
       links.forEach(l => { const el = document.getElementById(l.dataset.target); if (el) io.observe(el); });
+
+      document.querySelectorAll("img").forEach(img => img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }));
     })();
   </script>
 </body>
-
 </html>

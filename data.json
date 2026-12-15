@@ -14,7 +14,7 @@
     ],
     "thumb": "../assets/images/confidential1/thumb.png",
     "hero": "../assets/images/confidential1/thumb.png",
-    "short": "A VR multiplayer game funded by Meta about natural interactions with LLM agents.",
+    "short": "A VR multiplayer game funded by Meta about real-time natural interactions with LLM agents.",
     "sections": [
       {
         "title": "Project",
@@ -63,11 +63,12 @@
     "featured": 2,
     "tags": [
       "VR",
-      "Unity"
+      "Unity",
+      "Before AI"
     ],
     "thumb": "../assets/images/cicadas/thumb.jpg",
     "hero": "../assets/images/cicadas/thumb.jpg",
-    "short": "A VR project funded by Unity about exploring grief for losing a child.",
+    "short": "A VR project funded by the Unity for Humanity grant about exploring grief for losing a child.",
     "sections": [
       {
         "title": "Project",
@@ -124,8 +125,8 @@
     "type": "Industry Projects",
     "featured": 3,
     "tags": [
-      "40+ Ads",
-      "Unity"
+      "Unity",
+      "Before AI"
     ],
     "thumb": "../assets/images/abm/thumb.png",
     "hero": "../assets/images/abm/thumb.png",
@@ -133,7 +134,7 @@
     "sections": [
       {
         "title": "Project Overview",
-        "content": "I've developed 40+ polished playable ads for Activision Blizzard Media's mobile game library, each served an average of 3 million times. I also helped build a modular platform that enabled rapid ad development and component reuse across campaigns."
+        "content": "I've developed 50+ polished playable ads for Activision Blizzard Media's mobile game library, each served an average of 3 million times. I also helped build a modular platform that enabled rapid ad development and component reuse across campaigns."
       },
       {
         "title": "Responsibilities",
@@ -194,7 +195,8 @@
     "featured": 4,
     "tags": [
       "VR",
-      "Unity"
+      "Unity",
+      "Before AI"
     ],
     "thumb": "../assets/images/astroHarvest/thumb.jpg",
     "hero": "../assets/images/astroHarvest/thumb.jpg",
@@ -288,8 +290,7 @@
       "Game Jam",
       "Windows",
       "Mac",
-      "Unity",
-      "Ollama"
+      "Unity"
     ],
     "thumb": "../assets/images/maskingForTheMass/thumb.png",
     "hero": "../assets/images/maskingForTheMass/thumb.png",
@@ -383,7 +384,6 @@
       }
     ],
     "gallery": [
-      "../assets/images/acornsAndGlory/gallery_0.png",
       "../assets/images/acornsAndGlory/gallery_1.png",
       "../assets/images/acornsAndGlory/gallery_2.png",
       "../assets/images/acornsAndGlory/gallery_4.png",
@@ -400,11 +400,12 @@
     "type": "Personal Projects",
     "tags": [
       "Game Jam",
-      "Android",
-      "Unity"
+      "Mobile",
+      "Unity",
+      "Before AI"
     ],
-    "thumb": "../assets/images/theFizzler/thumb.jpeg",
-    "hero": "../assets/images/theFizzler/thumb.jpeg",
+    "thumb": "../assets/images/theFizzler/thumb.png",
+    "hero": "../assets/images/theFizzler/thumb.png",
     "short": "A gimmicky game about spraying champagne in a club with your best friend.",
     "sections": [
       {
@@ -458,7 +459,8 @@
       "School",
       "Windows",
       "Mac",
-      "Unity"
+      "Unity",
+      "Before AI"
     ],
     "thumb": "../assets/images/upWithTheSub/thumb.png",
     "hero": "../assets/images/upWithTheSub/thumb.png",
@@ -516,7 +518,7 @@
       "School",
       "Windows",
       "Mac",
-      "Custom Engine"
+      "Before AI"
     ],
     "thumb": "../assets/images/cashMoney/thumb.png",
     "hero": "../assets/images/cashMoney/thumb.png",
@@ -529,6 +531,15 @@
       {
         "title": "Custom Engine",
         "content": "This project was developed in a custom C++ engine (partially) provided by my school, without any documentation. It was up to us students to create all the shaders used in the engine (text, sprites, post-processing, particles, shadow mapping, etc.)."
+      },
+      {
+        "title": "Technologies",
+        "content": [
+          {
+            "label": "Custom C++ engine",
+            "href": "https://www.digitalartsandentertainment.be/"
+          }
+        ]
       },
       {
         "title": "Useful Links",
@@ -560,7 +571,8 @@
     "tags": [
       "Game Jam",
       "WebGL",
-      "Unity"
+      "Unity",
+      "Before AI"
     ],
     "thumb": "../assets/images/launchOClockDown/thumb.png",
     "hero": "../assets/images/launchOClockDown/thumb.png",
@@ -612,8 +624,8 @@
     "type": "Personal Projects",
     "tags": [
       "School",
-      "Thesis",
-      "Unity"
+      "Unity",
+      "Before AI"
     ],
     "thumb": "../assets/images/racingNearTheSpeedOfLight/thumb.png",
     "hero": "../assets/images/racingNearTheSpeedOfLight/thumb.png",
@@ -654,7 +666,8 @@
     "type": "Industry Prototypes",
     "tags": [
       "VR",
-      "Unity"
+      "Unity",
+      "Before AI"
     ],
     "thumb": "../assets/images/digigods/thumb.jpg",
     "hero": "../assets/images/digigods/thumb.jpg",
@@ -695,7 +708,8 @@
     "tags": [
       "Windows",
       "Mac",
-      "Unity"
+      "Unity",
+      "Before AI"
     ],
     "thumb": "../assets/images/zeroStateAgent/thumb.png",
     "hero": "../assets/images/zeroStateAgent/thumb.png",
@@ -727,7 +741,8 @@
     "type": "Industry Prototypes",
     "tags": [
       "VR",
-      "Unity"
+      "Unity",
+      "Before AI"
     ],
     "thumb": "../assets/images/immunoDeck/thumb.png",
     "hero": "../assets/images/immunodeck/thumb.png",
@@ -750,7 +765,8 @@
     "type": "Industry Prototypes",
     "tags": [
       "VR",
-      "Unity"
+      "Unity",
+      "Before AI"
     ],
     "thumb": "../assets/images/vrCycling/thumb.png",
     "hero": "../assets/images/vrCycling/thumb.png",
@@ -787,9 +803,8 @@
     "client": "City of Ghent",
     "type": "Industry Prototypes",
     "tags": [
-      "Collaborative",
       "Unity",
-      "Mentimeter"
+      "Before AI"
     ],
     "thumb": "../assets/images/urbanDesign/thumb.png",
     "hero": "../assets/images/urbanDesign/thumb.png",
@@ -830,8 +845,7 @@
     "client": "MIT",
     "type": "Others",
     "tags": [
-      "Community Work",
-      "Event"
+      "Community Work"
     ],
     "thumb": "../assets/images/mit/thumb.png",
     "hero": "../assets/images/mit/thumb.png",
@@ -847,7 +861,7 @@
       },
       {
         "title": "Judge",
-        "content": "Last but not least, I was one of four judges for the Game Prototyping Track, helping decide which wonderful project took the win."
+        "content": "Last but not least, I was one of four judges for the Game Prototyping Track, helping decide which wonderful project took the win. I also got to hand over the track's prize, though heavy windstorms meant that part had to happen online. I'm still proud I got to announce the winner in front of a crowd of 700+ people."
       },
       {
         "title": "Useful Links",
@@ -899,8 +913,7 @@
     "client": "GGJ",
     "type": "Others",
     "tags": [
-      "Community Work",
-      "Event"
+      "Community Work"
     ],
     "thumb": "../assets/images/ggj/ggjLogo.png",
     "hero": "../assets/images/ggj/ggjLogo.png",
@@ -940,8 +953,7 @@
     "client": "GGJ",
     "type": "Others",
     "tags": [
-      "Community Work",
-      "Event"
+      "Community Work"
     ],
     "thumb": "../assets/images/ggj/ggja.jpg",
     "hero": "../assets/images/ggj/ggja.jpg",
@@ -980,7 +992,7 @@
     "client": "",
     "type": "Others",
     "tags": [
-      "Event"
+      "Community Work"
     ],
     "thumb": "../assets/images/companyTrip/thumb.jpg",
     "hero": "../assets/images/companyTrip/thumb.jpg",
