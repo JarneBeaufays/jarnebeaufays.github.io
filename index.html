@@ -140,39 +140,38 @@
     .icon-link:hover { border-color: var(--ink); color: var(--ink); }
     .icon-link svg { width: 18px; height: 18px; }
 
-    .hero__photo { position: relative; align-self: stretch; min-height: 560px; }
+    .hero__photo { --blob-w: min(470px, 92%); position: relative; align-self: stretch; min-height: 560px; }
     .hero__blob {
       position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-      width: min(470px, 92%); aspect-ratio: 1 / 1.18;
+      width: var(--blob-w); aspect-ratio: 1 / 1.18;
       background: var(--accent); border-radius: 999px 999px 28px 28px;
     }
     .hero__blob::after { /* a second, offset arch in sky blue */
       content: ""; position: absolute; inset: -14px 14px 14px -14px; z-index: -1;
       border: 2px dashed var(--lavender); border-radius: inherit;
     }
+    /* the photo is sized from the arch's width and centred on it, so it never spills past its sides;
+       it is pushed down by the faded part of the image, so the fade ends right at the arch's bottom edge */
     .hero__photo img {
-      position: absolute; left: 50%; bottom: -30%; transform: translateX(-50%);
-      height: 136%; max-height: 840px; width: auto; max-width: none;
+      position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 22%);
+      width: calc(var(--blob-w) * .94); height: auto; max-width: none;
       -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 78%);
               mask-image: linear-gradient(to bottom, #000 68%, transparent 78%);
       filter: drop-shadow(0 18px 30px rgba(var(--shadow-rgb), .25));
     }
+    /* "That's me" lives inside the arch: placed and sized in the arch's own units (cqw), so it keeps its spot at every size */
+    .hero__blob { container-type: inline-size; }
     .hero__note {
-      position: absolute; right: 2%; top: 3%; z-index: 2;
-      font-size: 17px; line-height: 1; transform: rotate(6deg); text-align: left;
+      position: absolute; right: 10%; top: 21%; color: #fff;
+      font-size: 4.2cqw; line-height: 1; transform: rotate(6deg); text-align: left;
     }
-    .hero__note svg { width: 70px; height: 50px; display: block; margin: 4px auto 0 0; }
+    .hero__note svg { width: 13cqw; height: auto; display: block; margin: 1cqw auto 0 0; }
     @media (max-width: 900px) {
       .hero .wrap { grid-template-columns: 1fr; }
       .hero__text { padding-bottom: 48px; }
       .hero__photo { min-height: 380px; order: -1; margin-top: 8px; }
-      .hero__blob { width: min(300px, 74%); }
-      .hero__photo img { bottom: 0; height: 100%; max-height: 400px;
-        -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-                mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
-      .hero__note { right: 0; top: 10%; font-size: 15px; }
+      .hero__photo { --blob-w: min(300px, 74%); overflow: hidden; }
     }
-    @media (min-width: 601px) and (max-width: 900px) { .hero__note { display: none; } }
 
     /* ------------------------ stats strip -------------------------- */
     .strip { background: var(--ink); color: var(--paper); }
@@ -360,22 +359,58 @@
     .card--more .hand { font-size: 16px; color: var(--orange-text); }
     .card--more .card__big { font: 600 clamp(46px, 5vw, 62px)/1 var(--serif); color: var(--accent-deep); letter-spacing: -.02em; margin: 0 0 4px; }
     .card--more h4 { margin-top: 0; }
+    .card--more .card__big + p { margin-top: 14px; }
     .card--more p { margin-bottom: 18px; }
-    /* desktop and tablet: each grid is one block of tiles with seams; only the block's outer corners are rounded
-       (the corner classes are set by roundGridCorners, so an unfinished last row steps down neatly) */
+    /* desktop and tablet: big project cards as polaroids, intro card as a soft filled tile */
     @media (min-width: 601px) {
       .cards { gap: 10px; }
-      .cards .card { border-radius: 0; border: 0; box-shadow: none; }
+      .cards .card { border: 0; box-shadow: none; }
       .cards .card:hover { transform: none; box-shadow: none; }
+      /* the big project cards are polaroids too: white frame around the photo and a slight tilt */
+      .cards .card:not(.card--more) { background: #fff; padding: 10px 10px 0; box-shadow: 0 14px 26px -14px rgba(var(--shadow-rgb), .4); }
+      .cards .card:not(.card--more) .card__media { border-radius: calc(var(--radius) - 10px); }
+      .cards .card:not(.card--more) .card__body { padding: 16px 12px 20px; }
+      .cards .card:not(.card--more):nth-child(odd)  { transform: rotate(-.36deg); }
+      .cards .card:not(.card--more):nth-child(even) { transform: rotate(.3deg); }
+      .cards .card:not(.card--more):hover { transform: rotate(0) translateY(-3px); box-shadow: 0 20px 34px -16px rgba(var(--shadow-rgb), .45); }
       .cards .card--more { border: 0; background: var(--accent-soft); }
       .cards .card--more:hover { background: color-mix(in srgb, var(--accent-soft) 70%, var(--card)); }
       .cards div.card--more:hover { background: var(--accent-soft); }
-      .cards .c-tl { border-top-left-radius: var(--radius); }
-      .cards .c-tr { border-top-right-radius: var(--radius); }
-      .cards .c-bl { border-bottom-left-radius: var(--radius); }
-      .cards .c-br { border-bottom-right-radius: var(--radius); }
     }
-    @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, 1fr); } .cards .card--more { grid-column: 1 / -1; } }
+    .tiles__label { display: block; font-size: 15px; margin: 28px 0 12px; }
+    /* the first two projects are big cards above the tiles; on phones they become tiles too */
+    .tiles .tile--lead, .tiles__label--none { display: none; }
+    @media (max-width: 600px) {
+      .cards .card:not(.card--more) { display: none; }
+      .tiles .tile--lead { display: flex; }
+      .tiles__label, .tiles__label--none { display: none; }
+      .cards + .tiles__label + .tiles { margin-top: 12px; }
+    }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px 16px; }
+    /* small projects as little polaroids: white frame, thicker bottom, a slight alternating tilt */
+    .tile {
+      display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
+      background: #fff; border-radius: var(--radius); padding: 8px 8px 14px;
+      box-shadow: 0 14px 26px -14px rgba(var(--shadow-rgb), .4); transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .tile:nth-child(4n+1) { transform: rotate(-.48deg); }
+    .tile:nth-child(4n+2) { transform: rotate(.36deg) translateY(4px); }
+    .tile:nth-child(4n+3) { transform: rotate(-.18deg); }
+    .tile:nth-child(4n)   { transform: rotate(.54deg) translateY(2px); }
+    .tile:hover { transform: rotate(0) translateY(-4px); box-shadow: 0 20px 34px -16px rgba(var(--shadow-rgb), .45); z-index: 1; }
+    .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tile__img { aspect-ratio: 1 / 1; border-radius: calc(var(--radius) - 8px); overflow: hidden; background: var(--paper-2); }
+    .tile__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile__title { font: 600 15px/1.2 var(--serif); margin: 10px 4px 0; }
+    .tile__year { font-size: 12.5px; color: var(--accent-deep); font-weight: 600; margin: 4px 4px 0; }
+    @media (max-width: 600px) {
+      .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .tile { padding: 5px 5px 10px; border-radius: 14px; }
+      .tile__img { border-radius: 9px; }
+      .tile__title { font-size: 13px; margin: 6px 3px 0; }
+      .tile__year { font-size: 11.5px; margin: 2px 3px 0; }
+    }
     @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
     .empty { text-align: center; padding: 60px 0 100px; color: var(--ink-2); }
@@ -584,12 +619,14 @@
       </div>
 
       <div class="hero__photo">
-        <div class="hero__blob" aria-hidden="true"></div>
-        <img src="../assets/images/portrait.png" alt="Jarne Beaufays smiling, hand on hip, in a light linen shirt" />
-        <div class="hand hero__note" aria-hidden="true">
-          That's me!
-          <svg viewBox="0 0 70 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M64 6C48 10 28 22 14 40"/><path d="M12 26l2 16 15-5"/></svg>
+        <div class="hero__blob" aria-hidden="true">
+          <div class="hand hero__note" aria-hidden="true">
+            That's me!
+            <svg viewBox="0 0 70 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M64 6C48 10 28 22 14 40"/><path d="M12 26l2 16 15-5"/></svg>
+          </div>
         </div>
+        <img src="../assets/images/portrait.png" alt="Jarne Beaufays smiling, hand on hip, in a light linen shirt" />
+
       </div>
     </div>
   </header>
@@ -771,16 +808,15 @@
       const GROUPS = [
         { type: "Industry Projects", title: "Games", blurb: "Full production games with clients and colleagues.", layout: "showcase" },
         { type: "Industry Prototypes", title: "Prototypes for clients", blurb: "Client prototypes with all kinds of budgets.", layout: "cards",
-          more: `<a class="card card--more" href="#contact">
+          more: `<div class="card card--more">
             <div class="card__big">4 years</div>
             <h4>as a professional prototyper</h4>
             <p>I've built prototypes for education, research and game studios, including Yale, York University, NASA, the NHS, Brain Game Center, Operative Games and Squido Studio.</p>
-            <span class="more">Ask me about them</span>
-          </a>` },
+          </div>` },
         { type: "Personal Projects", title: "Personal projects", blurb: "Game jams, school and personal projects.", layout: "cards",
           more: `<div class="card card--more">
-            <div class="card__big">2 jams every year</div>
-            <p>I started tinkering with games in Scratch when I was 13, and never stopped. These days I keep one simple rule: participate in two game jams every year.</p>
+            <div class="card__big">2+ jams per year</div>
+            <p>I started tinkering with games in Scratch when I was 13, and never stopped. These days I keep one simple rule: participate in at least two game jams a year, outside of work.</p>
           </div>` },
       ];
       const COMMUNITY_TYPE = "Others";
@@ -893,6 +929,15 @@
         revealPick();
       }
 
+      /* the smaller projects of a group: a compact grid of picture tiles that still open the project */
+      function tileHtml(p, lead = false) {
+        return `<a class="tile${lead ? " tile--lead" : ""}" href="?project=${encodeURIComponent(p.slug)}" data-open="${esc(p.slug)}">
+          <span class="tile__img"><img src="${esc(imgSrc(p))}" alt="" loading="lazy" decoding="async"></span>
+          <span class="tile__title">${esc(p.title)}</span>
+          <span class="tile__year">${esc(p.year)}</span>
+        </a>`;
+      }
+
       function cardHtml(p) {
         return `<a class="card" href="?project=${encodeURIComponent(p.slug)}" data-open="${esc(p.slug)}">
           <div class="card__media"><img src="${esc(imgSrc(p))}" alt="" loading="lazy" decoding="async"></div>
@@ -932,14 +977,15 @@
           if (!list.length) return "";
           const inner = g.layout === "showcase" ? showcaseHtml(list)
             : g.layout === "rows" ? `<div class="rows">${list.map(rowHtml).join("")}</div>`
-            : `<div class="cards">${g.more || ""}${list.map(cardHtml).join("")}</div>`;
+            : `<div class="cards">${g.more || ""}${list.slice(0, 2).map(cardHtml).join("")}</div>`
+              + `<p class="hand tiles__label${list.length > 2 ? "" : " tiles__label--none"}">More ${esc(g.title.toLowerCase())}</p>`
+              + `<div class="tiles">${list.map((p, i) => tileHtml(p, i < 2)).join("")}</div>`;
           return `<div class="group">
             <div class="group__head"><h3>${esc(g.title)}</h3><span class="count">${list.length}</span><p>${esc(g.blurb)}</p></div>
             ${inner}
           </div>`;
         }).join("");
         $("#empty").hidden = shown > 0;
-        roundGridCorners();
         revealPick();
         watchShowcase();
         $("#filters").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String((c.dataset.tag || null) === activeTag)));
@@ -1126,30 +1172,6 @@
       }
 
       /* stick the How I work photos below the nav, or by their bottom edge if they don't fit the window */
-      /* Marks each project card that sits on an outer corner of its grid: a corner is rounded when there is
-         no project next to it on both of that corner's sides. The intro card doesn't count as a neighbour,
-         and is rounded on all four corners as its own tile. */
-      function roundGridCorners() {
-        document.querySelectorAll(".cards").forEach(grid => {
-          const all = [...grid.children];
-          all.filter(c => c.classList.contains("card--more")).forEach(c => c.classList.add("c-tl", "c-tr", "c-bl", "c-br"));
-          const cards = all.filter(c => !c.classList.contains("card--more"));
-          const tops = [...new Set(cards.map(c => c.offsetTop))].sort((a, b) => a - b);
-          const lefts = [...new Set(cards.map(c => c.offsetLeft))].sort((a, b) => a - b);
-          const at = new Set(), pos = new Map();
-          cards.forEach(c => { const r = tops.indexOf(c.offsetTop), k = lefts.indexOf(c.offsetLeft); at.add(r + "," + k); pos.set(c, [r, k]); });
-          const has = (r, k) => at.has(r + "," + k);
-          cards.forEach(c => {
-            const [r, k] = pos.get(c);
-            c.classList.toggle("c-tl", !has(r - 1, k) && !has(r, k - 1));
-            c.classList.toggle("c-tr", !has(r - 1, k) && !has(r, k + 1));
-            c.classList.toggle("c-bl", !has(r + 1, k) && !has(r, k - 1));
-            c.classList.toggle("c-br", !has(r + 1, k) && !has(r, k + 1));
-          });
-        });
-      }
-      addEventListener("resize", roundGridCorners);
-
       function fitAboutPhotos() {
         const el = $(".about__photos");
         if (!el) return;
