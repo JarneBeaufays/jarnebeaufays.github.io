@@ -129,7 +129,7 @@
     .hero__text { align-self: center; padding-bottom: 48px; }
     .hero__hi { font-size: 20px; display: inline-block; margin-bottom: 14px; }
     .hero h1 { font-size: clamp(44px, 6.4vw, 82px); }
-    .hero h1 em { font-style: italic; color: var(--accent-deep); font-weight: 500; }
+    .hero h1 em { font-style: normal; color: var(--accent-deep); font-weight: 500; }
     .hero__lede { font-size: 19px; max-width: 34em; margin: 22px 0 28px; color: var(--ink-2); }
     .hero__lede strong { color: var(--ink); font-weight: 600; }
     .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -158,13 +158,13 @@
       filter: drop-shadow(0 18px 30px rgba(var(--shadow-rgb), .25));
     }
     .hero__note {
-      position: absolute; right: 2%; top: -4%; z-index: 2;
+      position: absolute; right: 2%; top: 3%; z-index: 2;
       font-size: 17px; line-height: 1; transform: rotate(6deg); text-align: left;
     }
     .hero__note svg { width: 70px; height: 50px; display: block; margin: 4px auto 0 0; }
     @media (max-width: 900px) {
       .hero .wrap { grid-template-columns: 1fr; }
-      .hero__text { padding-bottom: 0; }
+      .hero__text { padding-bottom: 48px; }
       .hero__photo { min-height: 380px; order: -1; margin-top: 8px; }
       .hero__blob { width: min(300px, 74%); }
       .hero__photo img { bottom: 0; height: 100%; max-height: 400px;
@@ -172,6 +172,7 @@
                 mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
       .hero__note { right: 0; top: 10%; font-size: 15px; }
     }
+    @media (min-width: 601px) and (max-width: 900px) { .hero__note { display: none; } }
 
     /* ------------------------ stats strip -------------------------- */
     .strip { background: var(--ink); color: var(--paper); }
@@ -197,10 +198,10 @@
     .about__col { display: grid; gap: 30px; align-content: start; }
     .about__col--offset { padding-top: 80px; }
     .pola {
-      margin: 0; background: #fff; padding: 10px 10px 14px; border-radius: 6px;
+      margin: 0; background: #fff; padding: 10px 10px 14px; border-radius: var(--radius);
       box-shadow: 0 20px 40px -18px rgba(var(--shadow-rgb), .45); position: relative;
     }
-    .pola img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 3px; }
+    .pola img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: calc(var(--radius) - 10px); display: block; }
     .pola figcaption { font: 700 13px/1.35 var(--hand); color: var(--orange-text); margin: 10px 3px 0; }
     .pola figcaption::before { content: "// "; opacity: .6; }
     .pola--1 { transform: rotate(-3deg); }
@@ -276,7 +277,9 @@
 
     /* ------------- showcase: one game at a time (Games only) ------------- */
     .showcase { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
-    .showcase__list { display: flex; flex-direction: column; gap: 8px; position: sticky; top: 88px; }
+    .showcase__side { position: sticky; top: 88px; }
+    .showcase__list { display: flex; flex-direction: column; gap: 8px; }
+    .showcase__hint { display: none; }
     .pick {
       display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; text-align: left;
       padding: 10px 14px 10px 10px; border-radius: 16px; border: 1.5px solid transparent; background: transparent;
@@ -306,11 +309,25 @@
     @media (prefers-reduced-motion: reduce) { .showcase__detail { animation: none; } }
     @media (max-width: 860px) {
       .showcase { grid-template-columns: 1fr; gap: 14px; }
-      .showcase__list { position: static; flex-direction: row; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; }
-      .pick { flex: 0 0 auto; grid-template-columns: 44px auto; gap: 10px; padding: 8px 14px 8px 8px; scroll-snap-align: start; }
-      .pick__thumb { width: 44px; height: 34px; border-radius: 8px; }
-      .pick__title { font-size: 15px; white-space: nowrap; }
-      .pick__sub { display: none; }
+      .showcase__side { position: static; }
+      .showcase__hint { display: block; font-size: 15px; margin: 0 0 10px; }
+      .showcase__list { flex-direction: row; padding: 4px 2px 10px; gap: 10px; }
+      /* each game is a white tile; the ones you're not viewing are faded so the open one stands out */
+      /* the tiles share the full width equally */
+      .pick { flex: 1 1 0; min-width: 0; grid-template-columns: 1fr; padding: 6px;
+        background: var(--card); border: 1.5px solid var(--line); box-shadow: 0 2px 6px -2px rgba(var(--shadow-rgb), .18); }
+      .pick:hover { background: var(--card); border-color: var(--ink-3); }
+      .pick .pick__thumb img { opacity: .55; filter: saturate(.6); transition: opacity .15s, filter .15s; }
+      .pick:hover .pick__thumb img, .pick[aria-selected="true"] .pick__thumb img { opacity: 1; filter: none; }
+      .pick[aria-selected="true"] { border: 2px solid var(--accent-deep); padding: 5.5px; }
+      .pick__thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 8px; }
+      .pick__thumb + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
+    @media (max-width: 480px) {
+      .showcase__list { gap: 6px; }
+      .pick { padding: 4px; }
+      .pick[aria-selected="true"] { padding: 3.5px; }
+      .pick__thumb { border-radius: 6px; }
     }
 
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -333,7 +350,7 @@
     .card h4 { font: 600 22px/1.15 var(--serif); letter-spacing: -.01em; margin: 6px 0 8px; }
     .card p { margin: 0 0 16px; font-size: 15px; color: var(--ink-2); }
     .card .tags { margin-top: auto; }
-    /* closing "and many more" card at the end of a group */
+    /* summary card at the start of a group */
     .card--more {
       background: transparent; box-shadow: none; border: 2px dashed var(--lavender);
       justify-content: center; padding: 30px 28px; text-decoration: none;
@@ -341,9 +358,23 @@
     .card--more:hover { background: var(--card); border-color: var(--accent); }
     div.card--more:hover { transform: none; background: transparent; border-color: var(--lavender); }  /* not a link, so no hover lift */
     .card--more .hand { font-size: 16px; color: var(--orange-text); }
-    .card--more .card__big { font: 600 clamp(46px, 5vw, 62px)/1 var(--serif); color: var(--accent-deep); letter-spacing: -.02em; margin: 14px 0 4px; }
+    .card--more .card__big { font: 600 clamp(46px, 5vw, 62px)/1 var(--serif); color: var(--accent-deep); letter-spacing: -.02em; margin: 0 0 4px; }
     .card--more h4 { margin-top: 0; }
     .card--more p { margin-bottom: 18px; }
+    /* desktop and tablet: each grid is one block of tiles with seams; only the block's outer corners are rounded
+       (the corner classes are set by roundGridCorners, so an unfinished last row steps down neatly) */
+    @media (min-width: 601px) {
+      .cards { gap: 10px; }
+      .cards .card { border-radius: 0; border: 0; box-shadow: none; }
+      .cards .card:hover { transform: none; box-shadow: none; }
+      .cards .card--more { border: 0; background: var(--accent-soft); }
+      .cards .card--more:hover { background: color-mix(in srgb, var(--accent-soft) 70%, var(--card)); }
+      .cards div.card--more:hover { background: var(--accent-soft); }
+      .cards .c-tl { border-top-left-radius: var(--radius); }
+      .cards .c-tr { border-top-right-radius: var(--radius); }
+      .cards .c-bl { border-bottom-left-radius: var(--radius); }
+      .cards .c-br { border-bottom-right-radius: var(--radius); }
+    }
     @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
@@ -358,14 +389,14 @@
     .community .block__head { margin-bottom: 52px; }
     .polaroids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 30px; }
     .polaroid {
-      text-decoration: none; background: #fff; padding: 14px 14px 18px; border-radius: 6px;
+      text-decoration: none; background: #fff; padding: 14px 14px 18px; border-radius: var(--radius);
       box-shadow: 0 14px 30px -14px rgba(var(--shadow-rgb), .35); transition: transform .25s ease;
     }
     .polaroid:nth-child(3n+1) { transform: rotate(-1.6deg); }
     .polaroid:nth-child(3n+2) { transform: rotate(1.2deg) translateY(14px); }
     .polaroid:nth-child(3n)   { transform: rotate(-.6deg); }
     .polaroid:hover { transform: rotate(0) translateY(-6px) scale(1.02); z-index: 2; }
-    .polaroid__img { aspect-ratio: 4/3; overflow: hidden; background: var(--paper-2); }
+    .polaroid__img { aspect-ratio: 4/3; overflow: hidden; background: var(--paper-2); border-radius: calc(var(--radius) - 14px); }
     .polaroid__img img { width: 100%; height: 100%; object-fit: cover; }
     .polaroid__cap { font: 600 20px/1.15 var(--serif); color: var(--ink); margin: 14px 4px 4px; }
     .polaroid__sub { font-size: 14px; color: var(--ink-2); margin: 0 4px; }
@@ -462,7 +493,8 @@
     .p-gallery .play span { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; box-shadow: 0 10px 24px rgba(0,0,0,.3); }
     .p-gallery .play svg { width: 24px; height: 24px; fill: #fff; margin-left: 4px; }
 
-    .p-aside { position: sticky; top: 92px; display: grid; gap: 18px; }
+    .p-aside { display: grid; gap: 18px; }
+    @media (min-width: 961px) { .p-aside { position: sticky; top: 92px; } }
     .glance { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); }
     .glance h3 { font-size: 22px; margin-bottom: 14px; }
     .glance dl { margin: 0; display: grid; gap: 14px; }
@@ -681,7 +713,7 @@
       <div>
         <span class="hand">Let's talk!</span>
         <h2>Coffee, a call or a game jam. I'm in.</h2>
-        <p>Whether it's a project, a job, a jam you're organising or just a question about something on this page, I reply to every message.</p>
+        <p>Whether it's a project, a job, a jam you're organising or just a question about something on this page, just shoot me an email, and I'll get back to you!</p>
         <div class="footer__contact">
           <a class="footer__mail" href="mailto:j.beaufays@outlook.com">j.beaufays@outlook.com</a>
           <div class="footer__ways">
@@ -740,7 +772,6 @@
         { type: "Industry Projects", title: "Games", blurb: "Full production games with clients and colleagues.", layout: "showcase" },
         { type: "Industry Prototypes", title: "Prototypes for clients", blurb: "Client prototypes with all kinds of budgets.", layout: "cards",
           more: `<a class="card card--more" href="#contact">
-            <span class="hand">…and many more</span>
             <div class="card__big">4 years</div>
             <h4>as a professional prototyper</h4>
             <p>I've built prototypes for education, research and game studios, including Yale, York University, NASA, the NHS, Brain Game Center, Operative Games and Squido Studio.</p>
@@ -748,7 +779,6 @@
           </a>` },
         { type: "Personal Projects", title: "Personal projects", blurb: "Game jams, school and personal projects.", layout: "cards",
           more: `<div class="card card--more">
-            <span class="hand">…and many more</span>
             <div class="card__big">2 jams every year</div>
             <p>I started tinkering with games in Scratch when I was 13, and never stopped. These days I keep one simple rule: participate in two game jams every year.</p>
           </div>` },
@@ -806,13 +836,16 @@
         if (!list.some(p => p.slug === activeGame)) activeGame = list[0].slug;
         const cur = list.find(p => p.slug === activeGame);
         return `<div class="showcase" style="--auto-ms:${AUTO_MS}ms">
+          <div class="showcase__side">
+          <p class="hand showcase__hint" aria-hidden="true">Tap a game to see more about it</p>
           <div class="showcase__list" role="tablist" aria-label="Games" aria-orientation="vertical">
-            ${list.map(p => `<button type="button" class="pick" role="tab" id="pick-${esc(p.slug)}" data-pick="${esc(p.slug)}"
+            ${list.map(p => `<button type="button" class="pick" role="tab" id="pick-${esc(p.slug)}" data-pick="${esc(p.slug)}" title="${esc(p.title)}"
                 aria-selected="${p === cur}" aria-controls="showcaseDetail" tabindex="${p === cur ? 0 : -1}">
               <span class="pick__thumb"><img src="${esc(imgSrc(p))}" alt="" loading="lazy" decoding="async"></span>
               <span><span class="pick__title">${esc(p.title)}</span><span class="pick__sub">${metaLine(p)}</span></span>
               <span class="pick__bar" aria-hidden="true"></span>
             </button>`).join("")}
+          </div>
           </div>
           <div class="showcase__detail" id="showcaseDetail" role="tabpanel" aria-labelledby="pick-${esc(cur.slug)}">${rowHtml(cur)}</div>
         </div>`;
@@ -899,13 +932,14 @@
           if (!list.length) return "";
           const inner = g.layout === "showcase" ? showcaseHtml(list)
             : g.layout === "rows" ? `<div class="rows">${list.map(rowHtml).join("")}</div>`
-            : `<div class="cards">${list.map(cardHtml).join("")}${g.more || ""}</div>`;
+            : `<div class="cards">${g.more || ""}${list.map(cardHtml).join("")}</div>`;
           return `<div class="group">
             <div class="group__head"><h3>${esc(g.title)}</h3><span class="count">${list.length}</span><p>${esc(g.blurb)}</p></div>
             ${inner}
           </div>`;
         }).join("");
         $("#empty").hidden = shown > 0;
+        roundGridCorners();
         revealPick();
         watchShowcase();
         $("#filters").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String((c.dataset.tag || null) === activeTag)));
@@ -969,7 +1003,7 @@
         const platforms = (p.tags || []).filter(t => PLATFORM_TAGS.includes(t));
         const otherTags = (p.tags || []).filter(t => !PLATFORM_TAGS.includes(t));
         const glance = [
-          ["When", esc(p.year)],
+          ["When", esc(p.when || p.year)],
           p.client ? ["Made for", esc(p.client)] : null,
           platforms.length ? ["Platform", platforms.map(esc).join(", ")] : null,
           builtWith.length ? ["Built with", builtWith.flatMap(g => g.content).map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join(", ")] : null,
@@ -1092,6 +1126,30 @@
       }
 
       /* stick the How I work photos below the nav, or by their bottom edge if they don't fit the window */
+      /* Marks each project card that sits on an outer corner of its grid: a corner is rounded when there is
+         no project next to it on both of that corner's sides. The intro card doesn't count as a neighbour,
+         and is rounded on all four corners as its own tile. */
+      function roundGridCorners() {
+        document.querySelectorAll(".cards").forEach(grid => {
+          const all = [...grid.children];
+          all.filter(c => c.classList.contains("card--more")).forEach(c => c.classList.add("c-tl", "c-tr", "c-bl", "c-br"));
+          const cards = all.filter(c => !c.classList.contains("card--more"));
+          const tops = [...new Set(cards.map(c => c.offsetTop))].sort((a, b) => a - b);
+          const lefts = [...new Set(cards.map(c => c.offsetLeft))].sort((a, b) => a - b);
+          const at = new Set(), pos = new Map();
+          cards.forEach(c => { const r = tops.indexOf(c.offsetTop), k = lefts.indexOf(c.offsetLeft); at.add(r + "," + k); pos.set(c, [r, k]); });
+          const has = (r, k) => at.has(r + "," + k);
+          cards.forEach(c => {
+            const [r, k] = pos.get(c);
+            c.classList.toggle("c-tl", !has(r - 1, k) && !has(r, k - 1));
+            c.classList.toggle("c-tr", !has(r - 1, k) && !has(r, k + 1));
+            c.classList.toggle("c-bl", !has(r + 1, k) && !has(r, k - 1));
+            c.classList.toggle("c-br", !has(r + 1, k) && !has(r, k + 1));
+          });
+        });
+      }
+      addEventListener("resize", roundGridCorners);
+
       function fitAboutPhotos() {
         const el = $(".about__photos");
         if (!el) return;
