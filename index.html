@@ -151,14 +151,14 @@
       border: 2px dashed var(--lavender); border-radius: inherit;
     }
     .hero__photo img {
-      position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-      height: 112%; max-height: 690px; width: auto; max-width: none;
-      -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-              mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+      position: absolute; left: 50%; bottom: -30%; transform: translateX(-50%);
+      height: 136%; max-height: 840px; width: auto; max-width: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 78%);
+              mask-image: linear-gradient(to bottom, #000 68%, transparent 78%);
       filter: drop-shadow(0 18px 30px rgba(var(--shadow-rgb), .25));
     }
     .hero__note {
-      position: absolute; right: -6px; top: 22%; z-index: 2;
+      position: absolute; right: 2%; top: -4%; z-index: 2;
       font-size: 17px; line-height: 1; transform: rotate(6deg); text-align: left;
     }
     .hero__note svg { width: 70px; height: 50px; display: block; margin: 4px auto 0 0; }
@@ -167,7 +167,9 @@
       .hero__text { padding-bottom: 0; }
       .hero__photo { min-height: 380px; order: -1; margin-top: 8px; }
       .hero__blob { width: min(300px, 74%); }
-      .hero__photo img { height: 100%; max-height: 400px; }
+      .hero__photo img { bottom: 0; height: 100%; max-height: 400px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+                mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
       .hero__note { right: 0; top: 10%; font-size: 15px; }
     }
 
@@ -179,7 +181,7 @@
     @media (max-width: 760px) { .strip .wrap { grid-template-columns: repeat(2, 1fr); } }
 
     /* -------------------------- sections --------------------------- */
-    section.block { padding: 110px 0 0; }
+    section.block { padding: clamp(56px, 7vw, 80px) 0 0; }
     .block__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; margin-bottom: 40px; }
     .block__head h2 { font-size: clamp(34px, 4.4vw, 54px); margin-top: 12px; }
     .block__head p { margin: 14px 0 0; max-width: 38em; color: var(--ink-2); font-size: 17px; }
@@ -189,6 +191,9 @@
     /* --------------------------- values ---------------------------- */
     .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
     .about__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; padding-top: 8px; }
+    /* the photos ride along while you read the values beside them (like the Games list).
+       --stick-top is set from script: below the nav, or by the bottom edge when they're taller than the window */
+    @media (min-width: 901px) { .about__photos { position: sticky; top: var(--stick-top, 88px); } }
     .about__col { display: grid; gap: 30px; align-content: start; }
     .about__col--offset { padding-top: 80px; }
     .pola {
@@ -269,6 +274,45 @@
       .row__body { padding: 26px 24px; }
     }
 
+    /* ------------- showcase: one game at a time (Games only) ------------- */
+    .showcase { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .showcase__list { display: flex; flex-direction: column; gap: 8px; position: sticky; top: 88px; }
+    .pick {
+      display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; text-align: left;
+      padding: 10px 14px 10px 10px; border-radius: 16px; border: 1.5px solid transparent; background: transparent;
+      font: inherit; color: var(--ink-2); cursor: pointer; transition: background .15s, border-color .15s;
+    }
+    .pick:hover { background: color-mix(in srgb, var(--card) 60%, transparent); }
+    .pick[aria-selected="true"] { background: var(--card); border-color: var(--accent); box-shadow: var(--shadow); color: var(--ink); }
+    .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* auto-advance: the selected game's bar fills up, then the next game shows.
+       Hovering or focusing the showcase, or scrolling it off screen, holds the timer. */
+    .pick { position: relative; overflow: hidden; }
+    .pick__bar { display: none; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+    .pick[aria-selected="true"] .pick__bar { display: block; animation: pickTimer var(--auto-ms, 7000ms) linear forwards; }
+    .showcase:hover .pick__bar, .showcase:focus-within .pick__bar, .showcase.is-off .pick__bar { animation-play-state: paused; }
+    @keyframes pickTimer { to { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) { .pick[aria-selected="true"] .pick__bar { display: none; } }
+    .pick__thumb { width: 64px; height: 48px; border-radius: 10px; overflow: hidden; background: var(--paper); }
+    .pick__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pick__title { display: block; font: 600 17px/1.2 var(--serif); letter-spacing: -.01em; }
+    .pick__sub { display: block; font-size: 13px; color: var(--ink-3); margin-top: 3px; }
+    .pick__sub b { color: var(--accent-deep); font-weight: 600; }
+    .showcase .row { grid-template-columns: 1fr; }
+    .showcase .row__media { min-height: 0; aspect-ratio: 16 / 8; }
+    .showcase .row:hover { transform: none; }
+    .showcase__detail { animation: showcaseIn .25s ease; }
+    @keyframes showcaseIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .showcase__detail { animation: none; } }
+    @media (max-width: 860px) {
+      .showcase { grid-template-columns: 1fr; gap: 14px; }
+      .showcase__list { position: static; flex-direction: row; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; }
+      .pick { flex: 0 0 auto; grid-template-columns: 44px auto; gap: 10px; padding: 8px 14px 8px 8px; scroll-snap-align: start; }
+      .pick__thumb { width: 44px; height: 34px; border-radius: 8px; }
+      .pick__title { font-size: 15px; white-space: nowrap; }
+      .pick__sub { display: none; }
+    }
+
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); }
 
@@ -289,6 +333,17 @@
     .card h4 { font: 600 22px/1.15 var(--serif); letter-spacing: -.01em; margin: 6px 0 8px; }
     .card p { margin: 0 0 16px; font-size: 15px; color: var(--ink-2); }
     .card .tags { margin-top: auto; }
+    /* closing "and many more" card at the end of a group */
+    .card--more {
+      background: transparent; box-shadow: none; border: 2px dashed var(--lavender);
+      justify-content: center; padding: 30px 28px; text-decoration: none;
+    }
+    .card--more:hover { background: var(--card); border-color: var(--accent); }
+    div.card--more:hover { transform: none; background: transparent; border-color: var(--lavender); }  /* not a link, so no hover lift */
+    .card--more .hand { font-size: 16px; color: var(--orange-text); }
+    .card--more .card__big { font: 600 clamp(46px, 5vw, 62px)/1 var(--serif); color: var(--accent-deep); letter-spacing: -.02em; margin: 14px 0 4px; }
+    .card--more h4 { margin-top: 0; }
+    .card--more p { margin-bottom: 18px; }
     @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
@@ -296,10 +351,10 @@
     .empty .hand { font-size: 19px; display: block; }
 
     /* -------------------- community (polaroids) -------------------- */
-    .community { background: var(--paper-2); margin-top: 40px; padding: 110px 0 120px; }
+    .community { background: var(--paper-2); margin-top: 40px; padding: clamp(56px, 7vw, 80px) 0 120px; }
     section.block#work { background: var(--paper-2); padding-bottom: 90px; }
     #work .group:last-child { margin-bottom: 0; }
-    section.block#about { padding-top: 80px; }
+    section.block#about { padding-top: clamp(48px, 5.5vw, 64px); }
     .community .block__head { margin-bottom: 52px; }
     .polaroids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 30px; }
     .polaroid {
@@ -319,7 +374,7 @@
     @media (max-width: 600px) { .polaroids { grid-template-columns: 1fr; } .polaroid { transform: none !important; } }
 
     /* ---------------------------- footer --------------------------- */
-    .footer { background: var(--ink); color: #fff; padding: 100px 0 40px; overflow: hidden; }
+    .footer { background: var(--ink); color: #fff; padding: clamp(56px, 7vw, 80px) 0 40px; overflow: hidden; }
     .footer .wrap { display: grid; grid-template-columns: 1fr; gap: 0; }
     .footer h2 { font-size: clamp(40px, 6vw, 76px); }
     .footer .hand { color: var(--sun); font-size: 20px; display: inline-block; margin-bottom: 14px; }
@@ -542,32 +597,32 @@
         <div class="about__photos">
           <div class="about__col">
             <figure class="pola pola--1">
-              <img style="object-position: 58% center" src="../assets/images/about/recruiting.jpg" alt="Jarne at a recruiting stand, talking with a candidate" loading="lazy" />
+              <img style="object-position: 38% center" src="../assets/images/about/recruiting.jpg?v=2" alt="Jarne smiling behind his laptop at a recruiting table, chatting with candidates" loading="lazy" />
               <figcaption>Recruiting interns and employees</figcaption>
             </figure>
             <figure class="pola pola--3">
-              <img style="object-position: 88% center" src="../assets/images/about/mit-talk.jpg" alt="Jarne giving a talk on the game prototyping track at MIT Reality Hack 2026" loading="lazy" />
-              <figcaption>Giving talks at MIT Reality Hack</figcaption>
+              <img style="object-position: 100% center" src="../assets/images/about/mit-talk.jpeg" alt="Jarne giving a talk on the game prototyping track at MIT Reality Hack 2026" loading="lazy" />
+              <figcaption>Giving talks at MIT</figcaption>
             </figure>
           </div>
           <div class="about__col about__col--offset">
             <figure class="pola pola--2">
               <img style="object-position: center 75%" src="../assets/images/about/gdc.jpg" alt="Selfie of Jarne in front of the GDC sign" loading="lazy" />
-              <figcaption>Attending GDC 2026</figcaption>
+              <figcaption>Attending GDC, gamescom, gamescom asia, G4C NYC, ...</figcaption>
             </figure>
             <figure class="pola pola--4">
               <img style="object-position: 28% center" src="../assets/images/about/ggja.jpg" alt="Jarne giving a thumbs up in front of a full room of jammers at Global Game Jam Antwerp" loading="lazy" />
-              <figcaption>Organising GGJ Antwerp (2025)</figcaption>
+              <figcaption>Organising GGJ Antwerp</figcaption>
             </figure>
           </div>
         </div>
         <div class="about__text">
           <span class="kicker">How I work</span>
           <h2>People first, then code</h2>
-          <p class="about__lede">Writing code is the easy part, especially with agentic coding. What makes a game work is the people around it and the idea behind it. Care about the ones who play it, the ones you build it with, and the communities that keep you growing.</p>
+          <p class="about__lede">Writing code is the easy part, especially with agentic coding. What makes a game work is the people around it and the idea behind it. For me that means:</p>
           <div class="values">
             <article class="value">
-              <h3>Games that mean something to someone</h3>
+              <h3>Games with meaning, made to help</h3>
               <p>Some of my favourite projects help people through hard things: grief, health education, staying safe online.</p>
               <div class="value__proof">
                 <a href="?project=cicadas" data-open="cicadas">Year of the Cicadas</a>
@@ -576,8 +631,8 @@
               </div>
             </article>
             <article class="value">
-              <h3>Building alongside people, not just for them</h3>
-              <p>I've mentored interns, worked closely with creative directors, and learned a lot from industry veterans. I like being someone others can easily work with.</p>
+              <h3>Close to the team, close to the dream</h3>
+              <p>From mentoring interns to learning from industry veterans, I enjoy working with every level of a team. I stay close to leadership to understand the passion and dreams of the company.</p>
               <div class="value__proof">
                 <a href="?project=abm" data-open="abm">Activision Blizzard Media</a>
                 <a href="?project=confidential1" data-open="confidential1">Meta VR game</a>
@@ -592,6 +647,14 @@
                 <a href="?project=mit" data-open="mit">MIT Reality Hack</a>
               </div>
             </article>
+            <article class="value">
+              <h3>Let's talk AI</h3>
+              <p>Working with AI is part of my daily routine. But games are made by people, for people, so humans stay at the center of it all. I always leave room for the people around me, and I navigate this side of the industry with care and respect.</p>
+              <p>Until I moved to Amsterdam, I helped shape the AI programming side of the University of Antwerp's GAIMING research project, which explores how generative AI can be used meaningfully and ethically in game development.</p>
+              <div class="value__proof">
+                <a href="https://www.ap.be/event/thematische-sessie-de-toekomst-van-game-innovatie-in-vlaanderen" target="_blank" rel="noopener noreferrer">GAIMING</a>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -604,9 +667,8 @@
           <div>
             <span class="kicker">Off the clock</span>
             <h2>Community, events &amp; other hobbies</h2>
-            <p>Game jams, hackathons, committees and a few hobbies. This is where I meet most of the people I end up working with.</p>
+            <p>Game jams, hackathons, committees and a few hobbies.</p>
           </div>
-          <div class="hand block__note">The best part of games is the people</div>
         </div>
         <div class="polaroids" id="polaroids"></div>
       </div>
@@ -675,9 +737,21 @@
 
       /* Sections of the work list, keyed on each project's `type` in data.json. */
       const GROUPS = [
-        { type: "Industry Projects", title: "Games", blurb: "Full production games with clients and colleagues.", layout: "rows" },
-        { type: "Industry Prototypes", title: "Prototypes for clients", blurb: "A few weeks each: find the fun, then hand it over.", layout: "cards" },
-        { type: "Personal Projects", title: "Made for the love of it", blurb: "Game jams, school and personal projects.", layout: "cards" },
+        { type: "Industry Projects", title: "Games", blurb: "Full production games with clients and colleagues.", layout: "showcase" },
+        { type: "Industry Prototypes", title: "Prototypes for clients", blurb: "Client prototypes with all kinds of budgets.", layout: "cards",
+          more: `<a class="card card--more" href="#contact">
+            <span class="hand">…and many more</span>
+            <div class="card__big">4 years</div>
+            <h4>as a professional prototyper</h4>
+            <p>I've built prototypes for education, research and game studios, including Yale, York University, NASA, the NHS, Brain Game Center, Operative Games and Squido Studio.</p>
+            <span class="more">Ask me about them</span>
+          </a>` },
+        { type: "Personal Projects", title: "Personal projects", blurb: "Game jams, school and personal projects.", layout: "cards",
+          more: `<div class="card card--more">
+            <span class="hand">…and many more</span>
+            <div class="card__big">2 jams every year</div>
+            <p>I started tinkering with games in Scratch when I was 13, and never stopped. These days I keep one simple rule: participate in two game jams every year.</p>
+          </div>` },
       ];
       const COMMUNITY_TYPE = "Others";
       const LINK_LISTS_FOR_ASIDE = /^technolog|^gear/i;      /* shown as "Built with" */
@@ -689,6 +763,8 @@
 
       let projects = [];
       let activeTag = null;
+      let activeGame = null;   /* slug of the game shown in the Games showcase */
+      const AUTO_MS = 7000;    /* how long each game stays up before the next one shows */
       /* extra filter buttons that match on something other than a tag */
       const SPECIAL_FILTERS = {
         "__client": { label: "Client work", match: p => p.type === "Industry Projects" || p.type === "Industry Prototypes" },
@@ -724,6 +800,64 @@
             <div class="row__foot">${tagHtml(p)}<span class="more">Read the story</span></div>
           </div>
         </a>`;
+      }
+
+      function showcaseHtml(list) {
+        if (!list.some(p => p.slug === activeGame)) activeGame = list[0].slug;
+        const cur = list.find(p => p.slug === activeGame);
+        return `<div class="showcase" style="--auto-ms:${AUTO_MS}ms">
+          <div class="showcase__list" role="tablist" aria-label="Games" aria-orientation="vertical">
+            ${list.map(p => `<button type="button" class="pick" role="tab" id="pick-${esc(p.slug)}" data-pick="${esc(p.slug)}"
+                aria-selected="${p === cur}" aria-controls="showcaseDetail" tabindex="${p === cur ? 0 : -1}">
+              <span class="pick__thumb"><img src="${esc(imgSrc(p))}" alt="" loading="lazy" decoding="async"></span>
+              <span><span class="pick__title">${esc(p.title)}</span><span class="pick__sub">${metaLine(p)}</span></span>
+              <span class="pick__bar" aria-hidden="true"></span>
+            </button>`).join("")}
+          </div>
+          <div class="showcase__detail" id="showcaseDetail" role="tabpanel" aria-labelledby="pick-${esc(cur.slug)}">${rowHtml(cur)}</div>
+        </div>`;
+      }
+
+      /* keep the selected game visible in the list when it scrolls sideways (phones), without moving the page */
+      function revealPick() {
+        const sel = $('.showcase [aria-selected="true"]');
+        if (!sel) return;
+        const list = sel.parentElement;
+        if (list.scrollWidth > list.clientWidth) list.scrollLeft = sel.offsetLeft - list.offsetLeft - 8;
+      }
+
+      /* hold the timer while the showcase is off screen or the tab is hidden */
+      let showcaseIo;
+      function watchShowcase() {
+        const sc = $(".showcase");
+        showcaseIo?.disconnect();
+        if (!sc) return;
+        showcaseIo = new IntersectionObserver(([e]) => sc.classList.toggle("is-off", !e.isIntersecting || document.hidden), { threshold: .35 });
+        showcaseIo.observe(sc);
+      }
+      document.addEventListener("visibilitychange", () => { const sc = $(".showcase"); if (sc && document.hidden) sc.classList.add("is-off"); else if (sc) { showcaseIo?.disconnect(); showcaseIo?.observe(sc); } });
+
+      function nextGame() {
+        const all = [...document.querySelectorAll(".showcase [data-pick]")];
+        const i = all.findIndex(b => b.dataset.pick === activeGame);
+        if (all.length > 1) pickGame(all[(i + 1) % all.length].dataset.pick);
+      }
+
+      function pickGame(slug, focus) {
+        if (slug === activeGame) return;
+        activeGame = slug;
+        const sc = $(".showcase");
+        const list = [...sc.querySelectorAll("[data-pick]")];
+        list.forEach(b => { const on = b.dataset.pick === slug; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+        const p = projects.find(x => x.slug === slug);
+        const old = $("#showcaseDetail");
+        const det = old.cloneNode(false);
+        det.setAttribute("aria-labelledby", "pick-" + slug);
+        det.innerHTML = rowHtml(p);
+        old.replaceWith(det);
+        const btn = list.find(b => b.dataset.pick === slug);
+        if (focus) btn.focus({ preventScroll: true });
+        revealPick();
       }
 
       function cardHtml(p) {
@@ -763,13 +897,17 @@
           const list = projects.filter(p => p.type === g.type && matchesFilter(p)).sort(byFeaturedThenYear);
           shown += list.length;
           if (!list.length) return "";
-          const inner = g.layout === "rows" ? `<div class="rows">${list.map(rowHtml).join("")}</div>` : `<div class="cards">${list.map(cardHtml).join("")}</div>`;
+          const inner = g.layout === "showcase" ? showcaseHtml(list)
+            : g.layout === "rows" ? `<div class="rows">${list.map(rowHtml).join("")}</div>`
+            : `<div class="cards">${list.map(cardHtml).join("")}${g.more || ""}</div>`;
           return `<div class="group">
             <div class="group__head"><h3>${esc(g.title)}</h3><span class="count">${list.length}</span><p>${esc(g.blurb)}</p></div>
             ${inner}
           </div>`;
         }).join("");
         $("#empty").hidden = shown > 0;
+        revealPick();
+        watchShowcase();
         $("#filters").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String((c.dataset.tag || null) === activeTag)));
       }
 
@@ -911,12 +1049,24 @@
         document.addEventListener("click", e => {
           const opener = e.target.closest("[data-open]");
           if (opener && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openProject(opener.dataset.open); return; }
+          const pick = e.target.closest("[data-pick]");
+          if (pick) { pickGame(pick.dataset.pick); return; }
           const chip = e.target.closest("#filters .chip");
           if (chip) { activeTag = chip.dataset.tag || null; renderGroups(); return; }
           if (e.target.closest("[data-clear]")) { activeTag = null; renderGroups(); }
         });
         $("#pBack").addEventListener("click", () => closeProject());
+        document.addEventListener("animationend", e => { if (e.target.classList.contains("pick__bar")) nextGame(); });
         document.addEventListener("keydown", e => {
+          const pk = e.target.closest?.("[data-pick]");
+          if (pk && ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
+            e.preventDefault();
+            const all = [...pk.parentElement.querySelectorAll("[data-pick]")], i = all.indexOf(pk);
+            const j = e.key === "Home" ? 0 : e.key === "End" ? all.length - 1
+              : (i + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1) + all.length) % all.length;
+            pickGame(all[j].dataset.pick, true);
+            return;
+          }
           if (e.key === "Escape" && !$("#project").hidden && !$("#lightbox").open) closeProject();
           if ($("#lightbox").open && (e.key === "ArrowRight" || e.key === "ArrowLeft") && lb.items.length > 1) {
             e.preventDefault();
@@ -941,7 +1091,17 @@
         $("#year").textContent = new Date().getFullYear();
       }
 
+      /* stick the How I work photos below the nav, or by their bottom edge if they don't fit the window */
+      function fitAboutPhotos() {
+        const el = $(".about__photos");
+        if (!el) return;
+        el.style.setProperty("--stick-top", Math.min(88, innerHeight - el.offsetHeight - 24) + "px");
+      }
+      addEventListener("resize", fitAboutPhotos);
+      addEventListener("load", fitAboutPhotos);
+
       async function boot() {
+        fitAboutPhotos();
         wire();
         try {
           const res = await fetch("data.json", { cache: "no-cache" });

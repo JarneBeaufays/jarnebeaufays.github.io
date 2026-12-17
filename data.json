@@ -286,6 +286,7 @@
     "year": "2026",
     "client": "",
     "type": "Personal Projects",
+    "featured": 1,
     "tags": [
       "Game Jam",
       "Windows",
@@ -338,6 +339,7 @@
     "year": "2025",
     "client": "",
     "type": "Personal Projects",
+    "featured": 2,
     "tags": [
       "Game Jam",
       "Windows",
@@ -398,6 +400,7 @@
     "year": "2025",
     "client": "",
     "type": "Personal Projects",
+    "featured": 3,
     "tags": [
       "Game Jam",
       "Mobile",
@@ -455,6 +458,7 @@
     "year": "2021",
     "client": "",
     "type": "Personal Projects",
+    "featured": 5,
     "tags": [
       "School",
       "Windows",
@@ -514,6 +518,7 @@
     "year": "2021",
     "client": "",
     "type": "Personal Projects",
+    "featured": 7,
     "tags": [
       "School",
       "Windows",
@@ -568,6 +573,7 @@
     "year": "2021",
     "client": "",
     "type": "Personal Projects",
+    "featured": 6,
     "tags": [
       "Game Jam",
       "WebGL",
@@ -622,6 +628,7 @@
     "year": "2022",
     "client": "",
     "type": "Personal Projects",
+    "featured": 4,
     "tags": [
       "School",
       "Unity",
@@ -664,6 +671,7 @@
     "year": "2022",
     "client": "Squido Studio",
     "type": "Industry Prototypes",
+    "featured": 1,
     "tags": [
       "VR",
       "Unity",
@@ -705,6 +713,7 @@
     "year": "2023",
     "client": "Fortress Games",
     "type": "Industry Prototypes",
+    "featured": 2,
     "tags": [
       "Windows",
       "Mac",
@@ -739,6 +748,7 @@
     "year": "2024",
     "client": "Yale University",
     "type": "Industry Prototypes",
+    "featured": 3,
     "tags": [
       "VR",
       "Unity",

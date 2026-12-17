@@ -83,7 +83,15 @@
     .nav__links a:hover, .nav__links a[aria-current="true"] { color: var(--ink); }
     .nav__links a[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
     .nav .btn { padding: 9px 16px; font-size: 14px; }
-    @media (max-width: 860px) { .nav__links { display: none; } .nav .btn { margin-left: auto; } }
+    .nav__actions { display: flex; gap: 10px; margin-left: auto; }
+    .nav__actions .btn { white-space: nowrap; }
+    @media (max-width: 480px) {
+      .nav .wrap { gap: 12px; }
+      .nav__actions { gap: 6px; }
+      .nav__actions .btn { padding: 8px 11px; font-size: 13px; }
+      .nav__actions .btn svg { display: none; }
+    }
+    @media (max-width: 860px) { .nav__links { display: none; } }
 
     /* ----------------------------- hero ---------------------------- */
     .hero { padding: 56px 0 72px; }
@@ -173,7 +181,7 @@
     .polaroid figcaption::before { content: "// "; opacity: .6; }
 
     /* ---------------------------- footer --------------------------- */
-    .footer { background: var(--ink); color: #fff; padding: 90px 0 40px; }
+    .footer { background: var(--ink); color: #fff; padding: clamp(56px, 7vw, 80px) 0 40px; }
     .footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
     .footer .hand { color: var(--sun); font-size: 20px; display: inline-block; margin-bottom: 14px; }
     .footer h2 { font-size: clamp(36px, 5vw, 64px); }
@@ -227,17 +235,13 @@
   <nav class="nav no-print" id="nav">
     <div class="wrap">
       <a class="nav__name" href="../">Jarne Beaufays<span>.</span></a>
-      <div class="nav__links">
-        <a href="../">Portfolio</a>
-        <a href="#experience" data-target="experience">Experience</a>
-        <a href="#education" data-target="education">Education</a>
-        <a href="#skills" data-target="skills">Skills</a>
-        <a href="#outside" data-target="outside">Outside work</a>
-      </div>
+      <div class="nav__actions">
       <button class="btn btn--primary" type="button" data-print>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
         Save as PDF
       </button>
+      <a class="btn btn--ghost" href="../">See my projects</a>
+      </div>
     </div>
   </nav>
 
@@ -271,7 +275,6 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.65h.05A4.17 4.17 0 0 1 16.6 8.7c4 0 4.74 2.5 4.74 5.76V21h-4v-5.65c0-1.35-.02-3.08-1.9-3.08-1.9 0-2.19 1.46-2.19 2.98V21H9V9Z"/></svg>
             LinkedIn
           </a>
-          <a class="btn btn--ghost" href="../">See my projects</a>
         </div>
       </div>
       <div class="hero__photo">
@@ -454,13 +457,6 @@
 
       const nav = document.getElementById("nav");
       addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
-
-      /* underline the section you're reading in the nav */
-      const links = [...document.querySelectorAll(".nav__links [data-target]")];
-      const io = new IntersectionObserver(entries => entries.forEach(e => {
-        if (e.isIntersecting) links.forEach(l => l.setAttribute("aria-current", String(l.dataset.target === e.target.id)));
-      }), { rootMargin: "-25% 0px -65% 0px" });
-      links.forEach(l => { const el = document.getElementById(l.dataset.target); if (el) io.observe(el); });
 
       document.querySelectorAll("img").forEach(img => img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }));
     })();
