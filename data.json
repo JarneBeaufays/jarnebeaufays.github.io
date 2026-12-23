@@ -289,7 +289,7 @@
     "type": "Personal Projects",
     "featured": 1,
     "tags": [
-      "Game Jam",
+      "Jam",
       "Windows",
       "Mac",
       "Unity"
@@ -342,7 +342,7 @@
     "type": "Personal Projects",
     "featured": 2,
     "tags": [
-      "Game Jam",
+      "Jam",
       "Windows",
       "Mac",
       "Unity"
@@ -403,7 +403,7 @@
     "type": "Personal Projects",
     "featured": 3,
     "tags": [
-      "Game Jam",
+      "Jam",
       "Mobile",
       "Unity",
       "No AI"
@@ -576,7 +576,7 @@
     "type": "Personal Projects",
     "featured": 6,
     "tags": [
-      "Game Jam",
+      "Jam",
       "WebGL",
       "Unity",
       "No AI"
@@ -1139,6 +1139,111 @@
       "../assets/images/intense/gallery_3.jpg",
       "../assets/images/intense/gallery_4.png",
       "../assets/images/intense/gallery_5.png"
+    ]
+  },
+  {
+    "slug": "tinyWinasWonderlands",
+    "title": "Tiny Wina's Wonderlands",
+    "year": "2026",
+    "client": "",
+    "type": "Personal Projects",
+    "featured": 8,
+    "tags": [
+      "Personal",
+      "WebGL",
+      "Unity"
+    ],
+    "thumb": "../assets/images/tinyWinasWonderlands/thumb.jpg",
+    "hero": "../assets/images/tinyWinasWonderlands/hero.jpg",
+    "short": "A digital board game I made as a birthday gift, set in the tiny worlds my girlfriend built herself.",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "content": "My girlfriend Wina loves building little worlds in <b>Tiny Glade</b>. For her birthday, I turned five of them into a <b>board game</b>: a cosy, sheep-filled take on The Game of Life, playable with <b>two to six players</b> behind one computer.<br><br>This is the first project I've ever made without writing a single line of code myself. I built it with <b>Opus 5.5</b>, which is obvious from the quality of the art. I still put a lot of time into it, coming up with all the mechanics myself and rebuilding her Tiny Glade worlds."
+      },
+      {
+        "title": "Technologies",
+        "content": [
+          {
+            "label": "Unity",
+            "href": "https://unity.com/"
+          },
+          {
+            "label": "Blender",
+            "href": "https://www.blender.org/"
+          },
+          {
+            "label": "Tiny Glade",
+            "href": "https://pouncelight.games/tiny-glade/"
+          },
+          {
+            "label": "Claude Code",
+            "href": "https://claude.com/claude-code"
+          }
+        ]
+      }
+    ],
+    "gallery": [
+      "../assets/images/tinyWinasWonderlands/gallery_1.jpg",
+      "../assets/images/tinyWinasWonderlands/gallery_2.jpg",
+      "../assets/images/tinyWinasWonderlands/gallery_3.jpg",
+      "../assets/images/tinyWinasWonderlands/gallery_4.jpg",
+      "../assets/images/tinyWinasWonderlands/gallery_5.jpg",
+      "../assets/images/tinyWinasWonderlands/gallery_6.jpg",
+      "../assets/images/tinyWinasWonderlands/gallery_7.jpg",
+      "../assets/images/tinyWinasWonderlands/gallery_8.jpg"
+    ]
+  },
+  {
+    "slug": "sinterklaasPuzzleBox",
+    "title": "Sinterklaas Puzzle Box",
+    "year": "2026",
+    "client": "",
+    "type": "Personal Projects",
+    "featured": 8,
+    "tags": [
+      "Personal",
+      "3D Printing",
+      "AR",
+      "Unity"
+    ],
+    "thumb": "../assets/images/sinterklaasPuzzleBox/thumb.jpg",
+    "hero": "../assets/images/sinterklaasPuzzleBox/hero.jpg",
+    "short": "A 3D-printed puzzle box with a personal Sinterklaas poem on its panels, a hidden gravity lock, and an AR app bringing Sinterklaas straight into your home.",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "content": "A Sinterklaas gift for my brother-in-law, who designs puzzle boxes himself. My poem covers all six sides of the <b>3D-printed box</b>, and its last part is on the bottom. Turning the box over to read it also releases the <b>hidden gravity lock</b>.<br><br>Once it's open, an <b>AR app</b> recognises the marker inside and lets smoke rise from the real box until Sinterklaas pops out and starts quizzing the user. Sinterklaas speaks to the user through a speaker hidden in the gift."
+      },
+      {
+        "title": "Technologies",
+        "content": [
+          {
+            "label": "Unity",
+            "href": "https://unity.com/"
+          },
+          {
+            "label": "Blender",
+            "href": "https://www.blender.org/"
+          },
+          {
+            "label": "Bambu Studio",
+            "href": "https://bambulab.com/en/download/studio"
+          },
+          {
+            "label": "Claude",
+            "href": "https://claude.ai/"
+          }
+        ]
+      }
+    ],
+    "gallery": [
+      "../assets/images/sinterklaasPuzzleBox/gallery_1.jpg",
+      "../assets/images/sinterklaasPuzzleBox/gallery_2.jpg",
+      "../assets/images/sinterklaasPuzzleBox/gallery_3.jpg",
+      "../assets/images/sinterklaasPuzzleBox/gallery_4.jpg",
+      "../assets/images/sinterklaasPuzzleBox/gallery_5.jpg",
+      "../assets/images/sinterklaasPuzzleBox/gallery_6.jpg"
     ]
   }
 ]

@@ -391,17 +391,19 @@
     .tile:nth-child(4n)   { transform: rotate(.54deg) translateY(2px); }
     .tile:hover { transform: rotate(0) translateY(-4px); box-shadow: 0 20px 34px -16px rgba(var(--shadow-rgb), .45); z-index: 1; }
     .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .tile__img { aspect-ratio: 1 / 1; border-radius: calc(var(--radius) - 8px); overflow: hidden; background: var(--paper-2); }
-    .tile__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .tile__title { font: 600 15px/1.2 var(--serif); margin: 10px 4px 0; }
-    .tile__year { font-size: 12.5px; color: var(--accent-deep); font-weight: 600; margin: 4px 4px 0; }
+    .tile__img { flex: 1 0 auto; position: relative; margin-bottom: 10px;   /* square, but grows to fill the space above a short title */ aspect-ratio: 1 / 1; border-radius: calc(var(--radius) - 8px); overflow: hidden; background: var(--paper-2); }
+    .tile__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile__title { font: 600 15px/1.2 var(--serif); margin: 0 4px; }
+    .tile__year { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 12.5px; color: var(--accent-deep); font-weight: 600; margin: 4px 4px 0; }
+    .tile__kind { font-size: 11.5px; line-height: 1; padding: 5px 9px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); }
     @media (max-width: 600px) {
-      .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .note, .tiles--under-md .note { grid-column: 1 / -1; padding: 12px 0 0; }
       .tile { padding: 5px 5px 10px; border-radius: 14px; }
-      .tile__img { border-radius: 9px; }
-      .tile__title { font-size: 13px; margin: 6px 3px 0; }
+      .tile__img { border-radius: 9px; margin-bottom: 6px; }
+      .tile__title { font-size: 13px; margin: 0 3px; }
       .tile__year { font-size: 11.5px; margin: 2px 3px 0; }
+      .tile__kind { font-size: 10px; padding: 4px 6px; }
     }
     @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
@@ -798,7 +800,7 @@
           note: `<b>Full productions, from VR to web</b><p>I've worked on games of all sizes, from local projects to international productions, and in different roles, from programmer to project manager.</p>` },
         { type: "Industry Prototypes", title: "Prototypes for clients", blurb: "Client prototypes with all kinds of budgets.", layout: "cards",
           note: `<b>4 years as a professional prototyper</b><p>I've built prototypes for education, research and game studios, including Yale, York University, NASA, the NHS, Brain Game Center, Operative Games and Squido Studio.</p>` },
-        { type: "Personal Projects", title: "Personal projects", blurb: "Game jams, school and personal projects.", layout: "cards", leads: 0,   /* small cards only */
+        { type: "Personal Projects", title: "Personal projects", blurb: "Game jams, school and personal projects.", layout: "cards", leads: 0, byYear: true,   /* small cards only, newest first */
           note: `<b>2+ jams per year</b><p>I started tinkering with games in Scratch when I was 13, and never stopped. These days I keep one simple rule: participate in at least two game jams a year, outside of work.</p>` },
       ];
       const LEADS = 3;   /* how many projects per group get a big card, unless the group sets its own `leads` */
@@ -812,6 +814,8 @@
       const PLATFORM_TAGS = ["VR", "Mobile", "Multiplayer"];
       const HIDDEN_TAGS = ["Windows", "Mac", "WebGL", "Unity"];   /* not shown anywhere in the prototype */
 
+      const KIND_TAGS = ["Jam", "Personal", "School"];   /* shown as a badge on the small tiles; give each personal project one */
+
       let projects = [];
       let activeGame = null;   /* slug of the game shown in the Games showcase */
       const AUTO_MS = 7000;    /* how long each game stays up before the next one shows */
@@ -822,6 +826,7 @@
       const firstSentence = html => { const t = plain(html).trim(); const m = t.match(/^.*?[.!?](\s|$)/); return (m ? m[0] : t).trim(); };
       const yearNum = p => parseInt(String(p.year).match(/\d{4}/)?.[0] || "0", 10);
       const byFeaturedThenYear = (a, b) => (a.featured ?? 99) - (b.featured ?? 99) || yearNum(b) - yearNum(a);
+      const byYearThenFeatured = (a, b) => yearNum(b) - yearNum(a) || (a.featured ?? 99) - (b.featured ?? 99);
       const imgSrc = p => p.thumb || p.hero || "";
 
       /* ------------------------------ home ------------------------------ */
@@ -910,10 +915,11 @@
 
       /* the smaller projects of a group: a compact grid of picture tiles that still open the project */
       function tileHtml(p, lead = false) {
+        const kind = (p.tags || []).find(t => KIND_TAGS.includes(t));
         return `<a class="tile${lead ? " tile--lead" : ""}" href="?project=${encodeURIComponent(p.slug)}" data-open="${esc(p.slug)}">
           <span class="tile__img"><img src="${esc(imgSrc(p))}" alt="" loading="lazy" decoding="async"></span>
           <span class="tile__title">${esc(p.title)}</span>
-          <span class="tile__year">${esc(p.year)}</span>
+          <span class="tile__year">${esc(p.year)}${kind ? `<span class="tile__kind">${esc(kind)}</span>` : ""}</span>
         </a>`;
       }
 
@@ -951,7 +957,7 @@
       function renderGroups() {
         const host = $("#groups");
         host.innerHTML = GROUPS.map(g => {
-          const list = projects.filter(p => p.type === g.type).sort(byFeaturedThenYear);
+          const list = projects.filter(p => p.type === g.type).sort(g.byYear ? byYearThenFeatured : byFeaturedThenYear);
           if (!list.length) return "";
           const inner = g.layout === "showcase" ? showcaseHtml(list)
             : g.layout === "rows" ? `<div class="rows">${list.map(rowHtml).join("")}</div>`
