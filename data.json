@@ -302,7 +302,7 @@
     "sections": [
       {
         "title": "Game Jam Information",
-        "content": "This game was an entry for the <b>Global Game Jam 2026</b>. The theme of the jam was <b>Mask</b>, which was actually <b>my submission in the GGJ theme committee!</b> I co-organized the site in Antwerp, so I only had limited time to work on my own game.<br><br>I used the following <b>diversifiers</b>:<ul><li> - Hands Off <small>(the game is played without the use of hands)</small></li><li> - Out of Sight <small>(create a game that can be played by both sighted and blind players)</small></li><li> - Masterpiece <small>(the game culminates in the production of a piece of art that can be displayed on a wall)</small></li><li> - Random Encounter <small>(make the game around procedural generation)</small></li></ul>"
+        "content": "This game was an entry for the <b>Global Game Jam 2026</b>. The theme of the jam was <b>Mask</b>, which was actually <b>my submission in the GGJ theme committee!</b> I co-organized the site in Antwerp, so I only had limited time to work on my own game.<br><br>I used the following <b>diversifiers</b>:<ul><li>Hands Off <small>(the game is played without the use of hands)</small></li><li>Out of Sight <small>(create a game that can be played by both sighted and blind players)</small></li><li>Masterpiece <small>(the game culminates in the production of a piece of art that can be displayed on a wall)</small></li><li>Random Encounter <small>(make the game around procedural generation)</small></li></ul>"
       },
       {
         "title": "Project Overview",
@@ -1232,7 +1232,7 @@
   },
   {
     "slug": "sinterklaasPuzzleBox",
-    "title": "Sinterklaas Puzzle Box",
+    "title": "AR Puzzle Box",
     "year": "2026",
     "client": "",
     "type": "Personal Projects",
