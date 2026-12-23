@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Resume — Jarne Beaufays, game programmer</title>
+  <title>Resume - Jarne Beaufays</title>
   <meta name="description" content="Resume of Jarne Beaufays: Belgian game programmer and project manager living in Amsterdam, with XR, multiplayer and rapid prototyping experience for Activision Blizzard, Yale University, MIT and more." />
   <link rel="canonical" href="https://jarnebeaufays.github.io/resume/" />
   <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Resume — Jarne Beaufays, game programmer" />
+  <meta property="og:title" content="Resume - Jarne Beaufays" />
   <meta property="og:url" content="https://jarnebeaufays.github.io/resume/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -154,6 +154,14 @@
     .entry p { margin: 6px 0 0; color: var(--ink-body); font-size: 15px; line-height: 1.55; }
     .entry p a, .inline-link { color: var(--accent-deep); font-weight: 600; text-underline-offset: 3px; }
 
+    @media screen {
+      .print-only { display: none; }
+      #education .timeline::before { bottom: -22px; }
+      #education .entry { padding-bottom: 22px; }
+      #secondary { padding-top: 0; }
+      #secondary .timeline::before { top: 0; }
+    }
+
     /* --------------------------- cards ----------------------------- */
     .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--shadow); }
     .card + .card { margin-top: 12px; }
@@ -198,53 +206,90 @@
 
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
 
-    /* ---------------------------- print ---------------------------- */
-    @media print {
-      @page { size: A4; margin: 11mm 13mm; }
-      body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
-      body::before, .nav, .no-print, .footer, .hero__photo::before { display: none !important; }
-      .wrap { max-width: none; padding: 0; }
-      .hero { padding: 0 0 6mm; }
-      .hero .wrap { grid-template-columns: 1fr 62mm; gap: 10mm; }
-      .hero__hi { display: none; }
-      .hero h1 { font-size: 30pt; }
-      .hero__role { font-size: 14pt; margin-top: 2mm; }
-      .hero__lede { font-size: 10.5pt; margin-top: 4mm; }
-      .hero__lede--next { margin-top: 2mm; }
-      .facts { margin-top: 4mm; gap: 2mm 6mm; }
-      .hero__photo figure { transform: none; box-shadow: none; padding: 0; }
-      .hero__photo figcaption { display: none; }
-      .print-contact { display: block !important; margin-top: 4mm; font-size: 10pt; }
-      .cols { grid-template-columns: 1.3fr 1fr; gap: 10mm; }
-      section.block { padding-top: 6mm; break-inside: auto; }
-      .block__head { margin-bottom: 4mm; padding-bottom: 2mm; break-after: avoid; page-break-after: avoid; }
-      .block__head h2 { font-size: 15pt; }
-      .entry { padding: 0 0 3mm 7mm; break-inside: avoid; }
-      .entry::before { left: 0; width: 9px; height: 9px; border-width: 2px; top: 5px; }
-      .timeline::before { left: 3.5px; }
-      .entry h3 { font-size: 12.5pt; margin: 1mm 0; }
-      .entry p { font-size: 9.5pt; line-height: 1.4; margin-top: 1mm; }
-      .card { box-shadow: none; padding: 4mm 5mm; border-radius: 3mm; break-inside: avoid; }
-      .card + .card { margin-top: 3mm; }
-      .polaroid { display: none; }
-      /* compact enough for two pages: labels sit above their text instead of beside it */
-      main { padding-bottom: 0; }
-      .hero { padding-bottom: 2mm; }
-      .facts { grid-template-columns: repeat(3, auto); }
-      .facts dt { font-size: 7.5pt; letter-spacing: .06em; white-space: nowrap; }
-      .head-note { font-size: 8pt; margin-left: -6px; }
-      .card h3 { font-size: 12.5pt; }
-      .card__sub { font-size: 9pt; margin-bottom: 2mm; }
-      .entry__role { font-size: 10pt; }
-      .tags { gap: 1.5mm; }
-      .tag { font-size: 8.5pt; padding: 1mm 2.5mm; }
-      .pairs { gap: 2mm; }
-      .pairs div { grid-template-columns: 1fr; gap: 0; }
-      .pairs dt { font-size: 9pt; }
-      .pairs dd, .card__text { font-size: 9.5pt; line-height: 1.4; }
-      a { text-decoration: none; }
-    }
+    /* ---------------------------- print ----------------------------
+       The PDF. Page 1: who I am, experience, education, skills, languages.
+       Page 2: student jobs, secondary school and outside of work.
+       The page margin is 0 so browsers leave out their own date and address lines;
+       the white space comes from the padding below. */
     .print-contact { display: none; }
+    @media print {
+      @page { size: A4; margin: 0; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { background: #fff; }
+      body { font-size: 9.5pt; line-height: 1.45; }
+      body::before, .nav, .no-print, .footer, .hero__hi, .hero__photo figcaption { display: none !important; }
+      a { text-decoration: none; }
+      .wrap { max-width: none; padding: 0 14mm; }
+
+      /* header band */
+      .hero { background: #eceffe; padding: 10mm 0 5mm; border-bottom: 1.2mm solid var(--accent); }
+      .hero .wrap { grid-template-columns: minmax(0, 1fr) 50mm; gap: 0 11mm; align-items: start; }
+      .hero .wrap > div:first-child { display: contents; }
+      .hero .wrap > div:first-child > * { grid-column: 1; }
+      .hero h1 { font-size: 31pt; line-height: 1; }
+      .hero__role { font-size: 14pt; margin-top: 1.5mm; }
+      .hero__lede { font-size: 10pt; line-height: 1.5; margin-top: 3mm; max-width: none; color: var(--ink-body); }
+      .hero__lede--next { margin-top: 1.5mm; }
+      .hero__photo { grid-column: 2; grid-row: 1 / span 4; width: auto; max-width: none; margin: 1mm 0 0; z-index: 0; }
+      .hero__photo figure { transform: none; box-shadow: none; padding: 1.6mm; border-radius: 2.5mm; }
+      .hero__photo img { aspect-ratio: 1/1; object-position: 62% 40%; border-radius: 1.5mm; }
+      .hero__photo::before { inset: -2mm 4mm 4mm -2mm; border-radius: 4mm; }
+      .hero .wrap > div:first-child > .facts,
+      .hero .wrap > div:first-child > .print-contact { grid-column: 1 / -1; }
+      .facts { display: flex; gap: 0 9mm; margin-top: 5mm; padding-top: 3mm; border-top: .3mm solid var(--lavender); }
+      .facts div { display: flex; align-items: baseline; gap: 2mm; }
+      .facts dt { font-size: 7pt; letter-spacing: .08em; white-space: nowrap; }
+      .facts dd { margin: 0; font-size: 9.5pt; }
+      .print-contact { display: flex; gap: 0 9mm; margin: 1.5mm 0 0; font-size: 9pt; font-weight: 500; }
+      .print-contact a { color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: .8mm; }
+
+      /* two columns whose sections line up row by row */
+      main { padding: 0; }
+      .cols { grid-template-columns: minmax(0, 1fr) 62mm; gap: 0 10mm; }
+      .cols > div { display: contents; }
+      #experience, #education, #student-work, #secondary { grid-column: 1; }
+      #skills, #languages, #outside { grid-column: 2; }
+      #experience, #skills { grid-row: 1; }
+      #education, #languages { grid-row: 2; }
+      #student-work { grid-row: 3; break-before: page; }
+      #secondary { grid-row: 4; }
+      #outside { grid-row: 3 / span 2; break-before: page; }
+      section.block { padding-top: 7mm; }
+      #student-work, #outside { padding-top: 14mm; }
+
+      .block__head { margin-bottom: 3mm; padding-bottom: 1.5mm; border-bottom-width: .4mm; break-after: avoid; position: relative; }
+      .block__head h2 { font-size: 15pt; }
+      #skills .block__head { margin-bottom: 7.5mm; }
+      .head-note { font-size: 8pt; position: absolute; left: 0; top: calc(100% + 1.8mm); white-space: nowrap; }
+
+      .timeline::before { left: 1.2mm; top: 2mm; bottom: 1mm; width: .3mm; }
+      .entry { padding: 0 0 4mm 6mm; break-inside: avoid; }
+      .entry::before { left: 0; top: .6mm; width: 2.7mm; height: 2.7mm; border-width: .6mm; background: #fff; }
+      .entry__when { font-size: 8.5pt; }
+      .entry__when .pill { font-size: 6.5pt; padding: .7mm 1.8mm; }
+      #secondary .pill { display: none; }  /* the heading already says it */
+      .entry h3 { font-size: 12.5pt; margin: .8mm 0 0; }
+      .entry__role { font-size: 9.5pt; }
+      .entry p { font-size: 9.2pt; line-height: 1.45; margin-top: .8mm; }
+
+      /* the cards lose their boxes, so the sidebar reads as one calm column */
+      .card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; break-inside: avoid; }
+      .card + .card { margin-top: 4mm; }
+      .card h3 { font-size: 11.5pt; }
+      .card__sub { font-size: 8.3pt; line-height: 1.35; margin: .3mm 0 1.8mm; }
+      .card h3 + .tags { margin-top: 1.8mm; }
+      .tags { gap: 1.3mm; }
+      .tag { font-size: 8pt; line-height: 1.3; padding: .8mm 2.2mm; }
+      .pairs { gap: 1.8mm; }
+      .pairs--tight div { grid-template-columns: 14mm 1fr; gap: 2mm; }
+      .pairs dt { font-size: 8.5pt; line-height: 1.5; }
+      .pairs dd, .card__text { font-size: 9.2pt; line-height: 1.45; }
+      .card h3 + .card__text { margin-top: .8mm; }
+
+      .polaroid { margin-top: 5mm; padding: 0; box-shadow: none; break-inside: avoid; }
+      .polaroid img { aspect-ratio: 4/3; border-radius: 2mm; }
+      .polaroid figcaption { font-size: 6.1pt; letter-spacing: -.02em; white-space: nowrap; margin: 1.5mm 0 0; }
+    }
   </style>
 </head>
 
@@ -282,7 +327,7 @@
           <div><dt>Experience</dt><dd>5 years</dd></div>
           <div><dt>Languages</dt><dd>NL, EN, FR</dd></div>
         </dl>
-        <p class="print-contact">j.beaufays@outlook.com · linkedin.com/in/jarne-beaufays-404153152 · jarnebeaufays.com</p>
+        <p class="print-contact"><a href="mailto:j.beaufays@outlook.com">Email</a><a href="https://www.linkedin.com/in/jarne-beaufays-404153152">LinkedIn</a><a href="https://jarnebeaufays.com">Portfolio</a></p>
         <div class="hero__actions no-print">
           <a class="btn btn--primary" href="mailto:j.beaufays@outlook.com">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v.32l-10 5.6-10-5.6V5.5Zm0 2.6V18.5A1.5 1.5 0 0 0 3.5 20h17a1.5 1.5 0 0 0 1.5-1.5V8.1l-9.51 5.33a1 1 0 0 1-.98 0L2 8.1Z"/></svg>
@@ -341,6 +386,13 @@
               <div class="entry__role">Digital Arts and Entertainment</div>
               <p>Bachelor in Game Development, graduated cum laude, from a school known for its award-winning games education. I still return occasionally to recruit interns and catch up with old friends.</p>
             </li>
+          </ol>
+        </section>
+
+        <!-- carries on the Education list on the web; its own section on page 2 of the PDF -->
+        <section class="block" id="secondary">
+          <div class="block__head print-only"><h2>Secondary school</h2></div>
+          <ol class="timeline">
             <li class="entry">
               <div class="entry__when">2016 – 2018 <span class="pill">Secondary</span></div>
               <h3><a href="https://sintlodewijkantwerpen.be/" target="_blank" rel="noopener noreferrer">Sint-Lodewijk</a></h3>
@@ -413,7 +465,7 @@
             <div class="tags"><span class="tag">3D printing</span><span class="tag">Longboarding</span><span class="tag">Climbing</span><span class="tag">Gaming</span><span class="tag">Travelling</span><span class="tag">Creative projects</span><span class="tag">Social events</span></div>
           </div>
           <figure class="polaroid">
-            <img src="../assets/images/resume/ropes-course.jpg" alt="Selfie of Jarne with a group in helmets and harnesses on top of a high ropes course" loading="lazy" />
+            <img src="../assets/images/resume/ropes-course.jpg" alt="Selfie of Jarne with a group in helmets and harnesses on top of a high ropes course" />
             <figcaption>On one of the ropes courses I used to instruct</figcaption>
           </figure>
         </section>
