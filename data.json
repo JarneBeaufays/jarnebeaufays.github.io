@@ -64,7 +64,7 @@
     "tags": [
       "VR",
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/cicadas/thumb.jpg",
     "hero": "../assets/images/cicadas/thumb.jpg",
@@ -127,7 +127,7 @@
     "featured": 3,
     "tags": [
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/abm/thumb.png",
     "hero": "../assets/images/abm/thumb.png",
@@ -197,7 +197,7 @@
     "tags": [
       "VR",
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/astroHarvest/thumb.jpg",
     "hero": "../assets/images/astroHarvest/thumb.jpg",
@@ -406,7 +406,7 @@
       "Game Jam",
       "Mobile",
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/theFizzler/thumb.png",
     "hero": "../assets/images/theFizzler/thumb.png",
@@ -465,7 +465,7 @@
       "Windows",
       "Mac",
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/upWithTheSub/thumb.png",
     "hero": "../assets/images/upWithTheSub/thumb.png",
@@ -524,7 +524,7 @@
       "School",
       "Windows",
       "Mac",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/cashMoney/thumb.png",
     "hero": "../assets/images/cashMoney/thumb.png",
@@ -579,7 +579,7 @@
       "Game Jam",
       "WebGL",
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/launchOClockDown/thumb.png",
     "hero": "../assets/images/launchOClockDown/thumb.png",
@@ -633,7 +633,7 @@
     "tags": [
       "School",
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/racingNearTheSpeedOfLight/thumb.png",
     "hero": "../assets/images/racingNearTheSpeedOfLight/thumb.png",
@@ -676,7 +676,7 @@
     "tags": [
       "VR",
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/digigods/thumb.jpg",
     "hero": "../assets/images/digigods/thumb.jpg",
@@ -719,7 +719,7 @@
       "Windows",
       "Mac",
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/zeroStateAgent/thumb.png",
     "hero": "../assets/images/zeroStateAgent/thumb.png",
@@ -753,7 +753,7 @@
     "tags": [
       "VR",
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/immunoDeck/thumb.png",
     "hero": "../assets/images/immunodeck/thumb.png",
@@ -777,7 +777,7 @@
     "tags": [
       "VR",
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/vrCycling/thumb.png",
     "hero": "../assets/images/vrCycling/thumb.png",
@@ -815,7 +815,7 @@
     "type": "Industry Prototypes",
     "tags": [
       "Unity",
-      "Before AI"
+      "No AI"
     ],
     "thumb": "../assets/images/urbanDesign/thumb.png",
     "hero": "../assets/images/urbanDesign/thumb.png",

@@ -94,17 +94,17 @@
     @media (max-width: 860px) { .nav__links { display: none; } }
 
     /* ----------------------------- hero ---------------------------- */
-    .hero { padding: 56px 0 72px; }
+    .hero { padding: 32px 0 28px; }
     .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-    .hero__hi { display: inline-block; font-size: 19px; margin-bottom: 16px; }
+    .hero__hi { display: inline-block; font-size: 19px; margin-bottom: 8px; }
     .hero h1 { font-size: clamp(44px, 6vw, 76px); }
     .hero__role { font: italic 500 clamp(20px, 2.2vw, 26px)/1.3 var(--serif); color: var(--accent-deep); margin: 10px 0 0; }
     .hero__lede strong { color: var(--ink); font-weight: 600; }
-    .hero__lede { font-size: 18px; color: var(--ink-2); margin: 22px 0 0; max-width: 34em; }
-    .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px 34px; margin: 28px 0 0; padding: 0; }
+    .hero__lede { font-size: 18px; color: var(--ink-2); margin: 16px 0 0; max-width: 34em; }
+    .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 34px; margin: 20px 0 0; padding: 0; }
     .facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); font-weight: 600; }
     .facts dd { margin: 4px 0 0; font-weight: 600; }
-    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 
     .hero__photo { position: relative; }
     .hero__photo figure {
@@ -119,17 +119,17 @@
       background: var(--accent); border-radius: 28px; transform: rotate(-3deg);
     }
     @media (max-width: 900px) {
-      .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
       .hero__photo { max-width: 520px; margin: 0 auto; width: 92%; }
       .facts { grid-template-columns: repeat(2, auto); }
     }
 
     /* --------------------------- layout ---------------------------- */
-    main { padding-bottom: 100px; }
-    .cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+    main { padding-bottom: 56px; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: start; }
     @media (max-width: 960px) { .cols { grid-template-columns: 1fr; gap: 0; } }
-    section.block { padding-top: 64px; }
-    .block__head { display: flex; align-items: baseline; gap: 14px; padding-bottom: 14px; margin-bottom: 30px; border-bottom: 1.5px solid var(--ink); }
+    section.block { padding-top: 36px; }
+    .block__head { display: flex; align-items: baseline; gap: 14px; padding-bottom: 10px; margin-bottom: 20px; border-bottom: 1.5px solid var(--ink); }
     .block__head h2 { font-size: 32px; }
     .block__head .count { font: italic 500 18px var(--serif); color: var(--accent-deep); }
     .head-note { font: italic 500 17px/1.2 var(--serif); color: var(--ink-3); }
@@ -137,7 +137,7 @@
     /* -------------------------- timeline --------------------------- */
     .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
     .timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
-    .entry { position: relative; padding: 0 0 34px 40px; }
+    .entry { position: relative; padding: 0 0 22px 40px; }
     .entry:last-child { padding-bottom: 0; }
     .entry::before {
       content: ""; position: absolute; left: -3px; top: 4px; width: 22px; height: 22px; border-radius: 50%; box-sizing: border-box;
@@ -146,60 +146,60 @@
     .entry--now::before { background: var(--accent); }
     .entry__when { font: 600 13px/1 var(--sans); color: var(--accent-deep); letter-spacing: .02em; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .entry__when .pill { font: 600 11.5px/1 var(--sans); padding: 5px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); letter-spacing: .04em; text-transform: uppercase; }
-    .entry h3 { font-size: 23px; margin: 8px 0 4px; }
+    .entry h3 { font-size: 23px; margin: 6px 0 2px; }
     .entry h3 a { text-decoration: none; }
     .entry h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-    .entry__role { font-weight: 600; color: var(--ink-2); font-size: 15.5px; }
-    .entry p { margin: 10px 0 0; color: var(--ink-body); font-size: 16px; }
+    .entry__role { font-weight: 600; color: var(--orange-text); font-size: 15.5px; }
+    .entry p { margin: 6px 0 0; color: var(--ink-body); font-size: 16px; line-height: 1.55; }
     .entry p a, .inline-link { color: var(--accent-deep); font-weight: 600; text-underline-offset: 3px; }
 
     /* --------------------------- cards ----------------------------- */
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow); }
-    .card + .card { margin-top: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--shadow); }
+    .card + .card { margin-top: 12px; }
     .card h3 { font-size: 21px; }
-    .card__sub { font-size: 14.5px; color: var(--ink-3); margin: 4px 0 14px; }
+    .card__sub { font-size: 14.5px; color: var(--ink-3); margin: 2px 0 10px; }
+    .card__text { margin: 0; color: var(--ink-body); font-size: 15.5px; line-height: 1.55; }
+    .card h3 + .card__text { margin-top: 6px; }
+    .card h3 + .tags { margin-top: 12px; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .tag { font-size: 13.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); }
     .tag--strong { background: var(--ink); color: #fff; }
 
-    .pairs { margin: 0; display: grid; gap: 14px; }
+    .pairs { margin: 0; display: grid; gap: 10px; }
     .pairs div { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: start; }
     .pairs dt { font: 700 13.5px/1.5 var(--hand); color: var(--orange-text); }
-    .pairs dd { margin: 0; color: var(--ink-body); font-size: 15.5px; }
+    .pairs dd { margin: 0; color: var(--ink-body); font-size: 15.5px; line-height: 1.55; }
 
-    .langs { margin: 0; display: grid; gap: 16px; }
-    .lang { display: grid; grid-template-columns: 78px 1fr 60px; gap: 14px; align-items: center; }
-    .lang dt { font-weight: 600; }
-    .lang dd { margin: 0; }
-    .bar { height: 8px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
-    .bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
-    .lang .lvl { text-align: right; color: var(--ink-3); font-size: 14px; font-weight: 600; }
+    .pairs--tight div { grid-template-columns: 64px 1fr; }  /* short labels, so the text can sit closer */
+    .pairs dd strong, .card__text strong { color: var(--ink); font-weight: 600; }
 
-    .polaroid { margin: 22px 0 0; background: #fff; padding: 12px 12px 16px; border-radius: 6px; box-shadow: 0 14px 30px -14px rgba(var(--shadow-rgb), .35); }
-    .polaroid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center; border-radius: 3px; }
+    .polaroid { margin: 16px 0 0; background: #fff; padding: 12px 12px 16px; border-radius: 6px; box-shadow: 0 14px 30px -14px rgba(var(--shadow-rgb), .35); }
+    .polaroid img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: center; border-radius: 3px; }
     .polaroid figcaption { font: 700 14px/1.4 var(--hand); color: var(--orange-text); margin: 12px 4px 0; }
     .polaroid figcaption::before { content: "// "; opacity: .6; }
 
     /* ---------------------------- footer --------------------------- */
-    .footer { background: var(--ink); color: #fff; padding: clamp(56px, 7vw, 80px) 0 40px; }
-    .footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+    .footer { background: var(--ink); color: #fff; padding: clamp(56px, 7vw, 80px) 0 40px; overflow: hidden; }
+    .footer .wrap { display: grid; grid-template-columns: 1fr; gap: 0; }
+    .footer h2 { font-size: clamp(40px, 6vw, 76px); }
     .footer .hand { color: var(--sun); font-size: 20px; display: inline-block; margin-bottom: 14px; }
-    .footer h2 { font-size: clamp(36px, 5vw, 64px); }
-    .footer p { font-size: 18px; opacity: .92; max-width: 30em; }
+    .footer p { font-size: 18px; max-width: 30em; opacity: .92; }
     .footer__mail { display: inline-block; font: 600 clamp(20px, 2.6vw, 30px)/1.2 var(--serif); color: #fff; text-decoration: none; border-bottom: 2px solid var(--lavender); padding-bottom: 4px; margin-top: 10px; }
-    .footer__ways { display: grid; gap: 12px; justify-items: start; }
-    .footer__ways a { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px; background: #ffffff1a; color: #fff; }
+    .footer__mail:hover { border-bottom-color: #fff; }
+    .footer__contact { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 10px; }
+    .footer__contact .footer__mail { margin-top: 0; }
+    .footer__ways { display: flex; flex-wrap: wrap; gap: 12px; }
+    .footer__ways a { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px; background: #ffffff1a; }
     .footer__ways a:hover { background: var(--accent-deep); }
     .footer__ways svg { width: 18px; height: 18px; }
     .footer__base { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 14px; opacity: .85; border-top: 1px solid #ffffff44; padding-top: 22px; margin-top: 40px; }
-    @media (max-width: 760px) { .footer .wrap { grid-template-columns: 1fr; } }
 
 
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
 
     /* ---------------------------- print ---------------------------- */
     @media print {
-      @page { size: A4; margin: 14mm 14mm 16mm; }
+      @page { size: A4; margin: 11mm 13mm; }
       body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
       body::before, .nav, .no-print, .footer, .hero__photo::before { display: none !important; }
       .wrap { max-width: none; padding: 0; }
@@ -209,7 +209,7 @@
       .hero h1 { font-size: 30pt; }
       .hero__role { font-size: 14pt; margin-top: 2mm; }
       .hero__lede { font-size: 10.5pt; margin-top: 4mm; }
-      .facts { margin-top: 5mm; gap: 2mm 8mm; }
+      .facts { margin-top: 4mm; gap: 2mm 6mm; }
       .hero__photo figure { transform: none; box-shadow: none; padding: 0; }
       .hero__photo figcaption { display: none; }
       .print-contact { display: block !important; margin-top: 4mm; font-size: 10pt; }
@@ -217,14 +217,29 @@
       section.block { padding-top: 6mm; break-inside: auto; }
       .block__head { margin-bottom: 4mm; padding-bottom: 2mm; break-after: avoid; page-break-after: avoid; }
       .block__head h2 { font-size: 15pt; }
-      .entry { padding: 0 0 4mm 7mm; break-inside: avoid; }
+      .entry { padding: 0 0 3mm 7mm; break-inside: avoid; }
       .entry::before { left: 0; width: 9px; height: 9px; border-width: 2px; top: 5px; }
       .timeline::before { left: 3.5px; }
       .entry h3 { font-size: 12.5pt; margin: 1mm 0; }
-      .entry p { font-size: 10pt; margin-top: 1.5mm; }
+      .entry p { font-size: 9.5pt; line-height: 1.4; margin-top: 1mm; }
       .card { box-shadow: none; padding: 4mm 5mm; border-radius: 3mm; break-inside: avoid; }
       .card + .card { margin-top: 3mm; }
       .polaroid { display: none; }
+      /* compact enough for two pages: labels sit above their text instead of beside it */
+      main { padding-bottom: 0; }
+      .hero { padding-bottom: 2mm; }
+      .facts { grid-template-columns: repeat(3, auto); }
+      .facts dt { font-size: 7.5pt; letter-spacing: .06em; white-space: nowrap; }
+      .head-note { font-size: 10pt; }
+      .card h3 { font-size: 12.5pt; }
+      .card__sub { font-size: 9pt; margin-bottom: 2mm; }
+      .entry__role { font-size: 10pt; }
+      .tags { gap: 1.5mm; }
+      .tag { font-size: 8.5pt; padding: 1mm 2.5mm; }
+      .pairs { gap: 2mm; }
+      .pairs div { grid-template-columns: 1fr; gap: 0; }
+      .pairs dt { font-size: 9pt; }
+      .pairs dd, .card__text { font-size: 9.5pt; line-height: 1.4; }
       a { text-decoration: none; }
     }
     .print-contact { display: none; }
@@ -262,7 +277,6 @@
         <dl class="facts">
           <div><dt>Based in</dt><dd>Amsterdam, NL</dd></div>
           <div><dt>Experience</dt><dd>5 years</dd></div>
-          <div><dt>Main stack</dt><dd>Unity, C#</dd></div>
           <div><dt>Languages</dt><dd>NL, EN, FR</dd></div>
         </dl>
         <p class="print-contact">j.beaufays@outlook.com · linkedin.com/in/jarne-beaufays-404153152 · jarnebeaufays.com</p>
@@ -297,14 +311,14 @@
             <li class="entry">
               <div class="entry__when">2026</div>
               <h3><a href="https://previewlabs.com/" target="_blank" rel="noopener noreferrer">PreviewLabs</a></h3>
-              <div class="entry__role">Project Manager</div>
-              <p>After three years of programming I stepped up as a Project Manager, while still supporting the sales and executive assistant departments.</p>
+              <div class="entry__role">Project Manager (70%) &amp; Business Developer (30%)</div>
+              <p>After three years of programming I stepped up as a Project Manager, while still supporting the sales and executive assistant departments. During my four years at PreviewLabs, I travelled the globe, attending GDC, gamescom, gamescom asia, Unity Unite and G4C NYC, and even presented at MIT.</p>
             </li>
             <li class="entry">
               <div class="entry__when">2023 – 2026</div>
               <h3><a href="https://previewlabs.com/" target="_blank" rel="noopener noreferrer">PreviewLabs</a></h3>
               <div class="entry__role">Game Prototype Programmer</div>
-              <p>Rapid prototyping for a wide range of clients and technologies, including Yale and Activision Blizzard Media. I also supported the project management, sales and executive assistant departments. <a href="https://previewlabs.com/meet-the-team-jarne-beaufays/" target="_blank" rel="noopener noreferrer">More here</a>.</p>
+              <p>PreviewLabs does rapid game prototyping. During my first three years there, I built prototypes for a wide range of international clients, including Yale and Activision Blizzard, using many different technologies. Over time, I naturally grew into assisting the project management, sales and executive assistant departments as well. <a href="https://previewlabs.com/meet-the-team-jarne-beaufays/" target="_blank" rel="noopener noreferrer">More here</a>.</p>
             </li>
             <li class="entry">
               <div class="entry__when">2021 – 2022</div>
@@ -352,7 +366,7 @@
               <div class="entry__when">2018 – 2022</div>
               <h3><a href="https://intense.be/" target="_blank" rel="noopener noreferrer">Intense</a></h3>
               <div class="entry__role">High Ropes Course Instructor</div>
-              <p>Guided groups of kids and adults on obstacle courses up to 24 m high, keeping everyone safe while they had fun.</p>
+              <p>Guided groups of 5 to 200 kids and adults on obstacle courses up to 24 m high, keeping everyone safe while they had fun.</p>
             </li>
             <li class="entry">
               <div class="entry__when">2015 – 2018</div>
@@ -371,49 +385,45 @@
           <div class="card">
             <h3>Daily, in production</h3>
             <p class="card__sub">What I reach for on almost every project.</p>
-            <div class="tags"><span class="tag tag--strong">Unity</span><span class="tag tag--strong">C#</span></div>
+            <div class="tags"><span class="tag tag--strong">Unity</span><span class="tag tag--strong">C#</span><span class="tag tag--strong">AI acceleration</span></div>
           </div>
           <div class="card">
             <h3>Used on real projects</h3>
             <p class="card__sub">Applied in production or academic work, comfortable picking any of these back up.</p>
-            <div class="tags"><span class="tag">Unreal Engine</span><span class="tag">C++</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">PHP</span><span class="tag">Python</span></div>
+            <div class="tags"><span class="tag">Unreal Engine</span><span class="tag">C++</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">PHP</span><span class="tag">Python</span><span class="tag">...</span></div>
           </div>
           <div class="card">
             <h3>Beyond code</h3>
-            <p class="card__sub">The things that don't fit in a tag.</p>
-            <dl class="pairs">
-              <div><dt>Social</dt><dd>Outgoing, comfortable presenting to a room, and I connect by listening and relating to people's stories.</dd></div>
-              <div><dt>Hardware</dt><dd>Hands-on with tech, from building PCs to wiring up AV setups.</dd></div>
-              <div><dt>Software</dt><dd>Office, Google Workspace, GIMP and video editing. I lean on LLMs to get up to speed on unfamiliar problems quickly.</dd></div>
-            </dl>
-          </div>
-        </section>
-
-        <section class="block" id="languages">
-          <div class="block__head"><h2>Languages</h2></div>
-          <div class="card">
-            <dl class="langs">
-              <div class="lang"><dt>Dutch</dt><dd><div class="bar"><span style="width:100%"></span></div></dd><dd class="lvl">Native</dd></div>
-              <div class="lang"><dt>English</dt><dd><div class="bar"><span style="width:90%"></span></div></dd><dd class="lvl">C1</dd></div>
-              <div class="lang"><dt>French</dt><dd><div class="bar"><span style="width:40%"></span></div></dd><dd class="lvl">A2</dd></div>
-            </dl>
+            <p class="card__sub">The tools and skills I use around the code.</p>
+            <div class="tags"><span class="tag">International clients</span><span class="tag">Git</span><span class="tag">Miro</span><span class="tag">Obsidian</span><span class="tag">Evernote</span><span class="tag">Google Workspace</span><span class="tag">Microsoft Office</span><span class="tag">3D modeling &amp; printing</span><span class="tag">GIMP</span><span class="tag">Video editing</span><span class="tag">...</span></div>
           </div>
         </section>
 
         <section class="block" id="outside">
-          <div class="block__head"><h2>Outside work</h2></div>
+          <div class="block__head"><h2>Outside of work</h2></div>
           <div class="card">
-            <dl class="pairs">
-              <div><dt>3D printing</dt><dd>Mostly miniatures, handy tools and trophies, a few of them printed professionally.</dd></div>
-              <div><dt>Gaming</dt><dd>Fighting zombie hordes, or brawling as Darius on Summoner's Rift.</dd></div>
-              <div><dt>Sports</dt><dd>If I didn't come on foot, I rolled in on my longboard or skates, maybe even by zipline.</dd></div>
-              <div><dt>Travel</dt><dd>For work and for fun. I've organised intercontinental trips for groups of up to 15 people.</dd></div>
-            </dl>
+            <h3>Personality</h3>
+            <p class="card__text">I'm <strong>social &amp; outgoing</strong>, optimistic and respectful of everyone. I love <strong>helping others</strong> put their best foot forward, whether they're colleagues, clients or anyone else involved. I also have a <strong>creative</strong> side: I enjoy making artistic things, which is why I use AI with <strong>respect and care</strong>.</p>
+          </div>
+          <div class="card">
+            <h3>Hobbies</h3>
+            <div class="tags"><span class="tag">3D printing</span><span class="tag">Longboarding</span><span class="tag">Climbing</span><span class="tag">Gaming</span><span class="tag">Travelling</span><span class="tag">Being creative</span><span class="tag">Social events</span></div>
           </div>
           <figure class="polaroid">
             <img src="../assets/images/resume/ropes-course.jpg" alt="Selfie of Jarne with a group in helmets and harnesses on top of a high ropes course" loading="lazy" />
             <figcaption>On one of the ropes courses I used to instruct</figcaption>
           </figure>
+        </section>
+
+        <section class="block" id="languages">
+          <div class="block__head"><h2>Languages</h2></div>
+          <div class="card">
+            <dl class="pairs pairs--tight">
+              <div><dt>Dutch</dt><dd><strong>Native.</strong> I grew up speaking it in Belgium.</dd></div>
+              <div><dt>English</dt><dd><strong>Fluent (C1).</strong> My working language with international clients, teams and game jams.</dd></div>
+              <div><dt>French</dt><dd><strong>Basic (A2).</strong> Enough for simple, everyday conversations.</dd></div>
+            </dl>
+          </div>
         </section>
       </div>
     </div>
@@ -424,20 +434,21 @@
     <div class="wrap">
       <div>
         <span class="hand">Let's talk!</span>
-        <h2>Always up for a chat.</h2>
-        <p>About a role, a project, a jam you're organising, or anything on this page.</p>
-        <a class="footer__mail" href="mailto:j.beaufays@outlook.com">j.beaufays@outlook.com</a>
-      </div>
-      <div class="footer__ways">
-        <a href="https://www.linkedin.com/in/jarne-beaufays-404153152" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.65h.05A4.17 4.17 0 0 1 16.6 8.7c4 0 4.74 2.5 4.74 5.76V21h-4v-5.65c0-1.35-.02-3.08-1.9-3.08-1.9 0-2.19 1.46-2.19 2.98V21H9V9Z"/></svg>
-          Connect on LinkedIn
-        </a>
-        <a href="../">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 4v16"/></svg>
-          See my projects
-        </a>
-        <button class="btn" type="button" data-print style="color:#fff;border-color:#ffffff55">Save as PDF</button>
+        <h2>Coffee, a call or a game jam. I'm in.</h2>
+        <p>Whether it's a project, a job, a jam you're organising or just a question about something on this page, just shoot me an email, and I'll get back to you!</p>
+        <div class="footer__contact">
+          <a class="footer__mail" href="mailto:j.beaufays@outlook.com">j.beaufays@outlook.com</a>
+          <div class="footer__ways">
+            <a href="https://www.linkedin.com/in/jarne-beaufays-404153152" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9h4v12H3V9Zm6 0h3.8v1.65h.05A4.17 4.17 0 0 1 16.6 8.7c4 0 4.74 2.5 4.74 5.76V21h-4v-5.65c0-1.35-.02-3.08-1.9-3.08-1.9 0-2.19 1.46-2.19 2.98V21H9V9Z"/></svg>
+              Connect on LinkedIn
+            </a>
+            <a href="../">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 4v16"/></svg>
+              See my projects
+            </a>
+          </div>
+        </div>
       </div>
       <div class="footer__base">
         <span>&copy; <span id="year">2026</span> Jarne Beaufays</span>
