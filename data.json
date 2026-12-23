@@ -624,6 +624,48 @@
     ]
   },
   {
+    "slug": "bubbleBobble",
+    "title": "Bubble Bobble",
+    "year": "2020",
+    "client": "",
+    "type": "Personal Projects",
+    "tags": [
+      "School",
+      "No AI"
+    ],
+    "thumb": "../assets/images/bubbleBobble/thumb.png",
+    "hero": "../assets/images/bubbleBobble/thumb.png",
+    "short": "A remake of the arcade classic, built in my own C++ 2D engine.",
+    "sections": [
+      {
+        "title": "Project Overview",
+        "content": "I made my own <b>C++ 2D engine</b> using Box2D, Minigin and SDL. In that engine, I recreated the popular arcade classic <b>Bubble Bobble</b>."
+      },
+      {
+        "title": "Custom Engine",
+        "content": "My key focus when making this engine was to use a wide variety of <b>programming patterns</b>:<ul><li>Component-based programming</li><li>Singletons</li><li>Commands</li><li>Observers</li><li>State machines</li><li>And more</li></ul>"
+      },
+      {
+        "title": "Technologies",
+        "content": [
+          {
+            "label": "Box2D",
+            "href": "https://box2d.org/"
+          },
+          {
+            "label": "Minigin",
+            "href": "https://github.com/avadae/minigin"
+          },
+          {
+            "label": "SDL",
+            "href": "https://www.libsdl.org/"
+          }
+        ]
+      }
+    ],
+    "gallery": []
+  },
+  {
     "slug": "racingNearTheSpeedOfLight",
     "title": "Racing Near Lightspeed",
     "year": "2022",
