@@ -1,12 +1,11 @@
 [
   {
     "slug": "confidential1",
-    "title": "Confidential Meta Game",
+    "title": "Confidential VR Game",
     "year": "2025",
-    "client": "Confidential",
+    "client": "Operative Games",
     "type": "Industry Projects",
-    "featured": 1,
-    "featuredLabel": "Meta — unannounced",
+    "featured": 3,
     "tags": [
       "VR",
       "Multiplayer",
@@ -18,15 +17,11 @@
     "sections": [
       {
         "title": "Project",
-        "content": "This unannounced VR multiplayer game has been my biggest project yet. I helped develop it alongside industry veterans while I took on significant responsibilities. Players interact with AI agents, powered by layered LLMs, viseme-driven emotions, generated voices, and flexible storytelling."
+        "content": "This unannounced VR multiplayer game has been my biggest project yet. I helped develop it alongside industry veterans while I took on significant responsibilities. Players interact with AI agents, powered by layered LLMs, viseme-driven emotions, generated voices, and flexible storytelling.<br><br>For now, I can only share small snippets that were already announced during talks, like the short fragment in <a href=\"https://www.youtube.com/watch?v=NdLwqOaPgEk&t=53s\" target=\"_blank\" rel=\"noopener noreferrer\">this MIT Reality Hack vlog</a> (at 0:53)."
       },
       {
         "title": "Responsibilities",
         "content": "I handled nearly all front-end Unity work, focusing on multiplayer and VR setup. I implemented gameplay features, art, maintained the Unity project, and optimized performance for Meta Quest 3 standalone."
-      },
-      {
-        "title": "Client",
-        "content": "Confidential."
       },
       {
         "title": "Technologies",
@@ -50,8 +45,14 @@
         ]
       }
     ],
+    "portrait": [
+      "../assets/images/confidential1/gallery_1.png"
+    ],
     "gallery": [
-      "../assets/images/confidential1/thumb.png"
+      "../assets/images/confidential1/thumb.png",
+      "../assets/images/confidential1/gallery_1.png",
+      "../assets/images/confidential1/gallery_2.png",
+      "../assets/images/confidential1/gallery_3.png"
     ]
   },
   {
@@ -60,7 +61,7 @@
     "year": "2024",
     "client": "Yale University",
     "type": "Industry Projects",
-    "featured": 2,
+    "featured": 4,
     "tags": [
       "VR",
       "Unity",
@@ -124,18 +125,18 @@
     "when": "2023-2026",
     "client": "Activision Blizzard Media",
     "type": "Industry Projects",
-    "featured": 3,
+    "featured": 2,
     "tags": [
       "Unity",
       "No AI"
     ],
     "thumb": "../assets/images/abm/thumb.png",
     "hero": "../assets/images/abm/thumb.png",
-    "short": "Built a modular pipeline for dozens of bite-size playable ads.",
+    "short": "Built 50+ bite-size playable ads, plus the modular pipeline behind them.",
     "sections": [
       {
         "title": "Project Overview",
-        "content": "I've developed 50+ polished playable ads for Activision Blizzard Media's mobile game library, each served an average of 3 million times. I also helped build a modular platform that enabled rapid ad development and component reuse across campaigns."
+        "content": "I've developed 50+ polished playable ads for Activision Blizzard Media's mobile game library, each served an average of 3 million times. During my stint as project manager, I managed many more. I also helped build a modular platform that enabled rapid ad development and component reuse across campaigns."
       },
       {
         "title": "Responsibilities",
@@ -193,7 +194,7 @@
     "year": "2022",
     "client": "Mantis Games",
     "type": "Industry Projects",
-    "featured": 4,
+    "featured": 5,
     "tags": [
       "VR",
       "Unity",
@@ -260,13 +261,14 @@
     "year": "2026",
     "client": "Love146",
     "type": "Industry Projects",
+    "featured": 1,
     "tags": [
       "Unity",
       "WebGL"
     ],
     "thumb": "../assets/images/shadyGrove/thumb.jpg",
     "hero": "../assets/images/shadyGrove/thumb.jpg",
-    "short": "An child trafficking prevention game with data collection, user profiles, and an administration portal.",
+    "short": "A child trafficking prevention game with data collection, user profiles, and an administration portal.",
     "sections": [
       {
         "title": "Project",
@@ -894,14 +896,19 @@
   {
     "slug": "mit",
     "title": "MIT Reality Hack: Track Organizer + Judge",
-    "year": "2026 Onwards",
+    "year": "2026",
     "client": "MIT",
+    "glanceLinks": "Useful Links",
+    "topLinks": "Mini Vlogs",
+    "portrait": [
+      "../assets/images/mit/gallery_13.webp"
+    ],
     "type": "Others",
     "tags": [
       "Community Work"
     ],
     "thumb": "../assets/images/mit/thumb.png",
-    "hero": "../assets/images/mit/thumb.png",
+    "hero": "../assets/images/mit/hero.webp",
     "short": "Organizing one of the tracks, mentoring, and judging at the MIT Reality Hack.",
     "sections": [
       {
@@ -943,6 +950,14 @@
           {
             "label": "Day 3",
             "href": "https://www.youtube.com/shorts/NdLwqOaPgEk"
+          },
+          {
+            "label": "Day 4",
+            "href": "https://www.youtube.com/shorts/DLU1pzzvQpI"
+          },
+          {
+            "label": "Day 5 (Presenting to 700)",
+            "href": "https://www.youtube.com/shorts/TgQSOGeN7Ic"
           }
         ]
       }
@@ -950,13 +965,15 @@
     "gallery": [
       "../assets/images/mit/gallery_01.jpg",
       "../assets/images/mit/gallery_02.jpg",
-      "../assets/images/mit/gallery_03.jpg",
+      "../assets/images/mit/gallery_09.jpg",
       "../assets/images/mit/gallery_04.jpeg",
       "../assets/images/mit/gallery_05.jpeg",
-      "../assets/images/mit/gallery_06.jpg",
       "../assets/images/mit/gallery_07.jpeg",
-      "../assets/images/mit/gallery_08.jpeg",
-      "../assets/images/mit/gallery_09.jpg"
+      "../assets/images/mit/gallery_13.webp",
+      "../assets/images/mit/gallery_06.jpg",
+      "../assets/images/mit/gallery_11.webp",
+      "../assets/images/mit/gallery_12.webp",
+      "../assets/images/mit/gallery_03.jpg"
     ]
   },
   {
@@ -1077,20 +1094,24 @@
   },
   {
     "slug": "3dPrinting",
-    "title": "3D Printing",
+    "title": "3D Printing & Painting",
     "year": "2024 Onwards",
     "client": "",
     "type": "Others",
     "tags": [
       "Hobby"
     ],
-    "thumb": "../assets/images/3dPrinting/thumb.jpg",
-    "hero": "../assets/images/3dPrinting/thumb.jpg",
-    "short": "Designing, printing, and painting custom parts, props, trophees, and miniatures as a hobby.",
+    "thumb": "../assets/images/3dPrinting/thumb_split.jpg",
+    "hero": "../assets/images/3dPrinting/hero.jpg",
+    "short": "Designing, printing, and painting custom parts, props, trophies, and miniatures as a hobby.",
     "sections": [
       {
-        "title": "Project Overview",
-        "content": "Ever since I bought my Bambu Lab A1 printer, I haven't stopped 3D printing. I'm usually skeptical about whether a new hobby will stick, but this time I quickly knew it would.<br><br>I've also had the opportunity to use 3D printing professionally, designing and printing trophies for several game jams with up to 60 participants. More recently, I've become more involved with the GGJ, which gave me the opportunity to design a trophy for all site organizers to use and print."
+        "title": "3D Printing",
+        "content": "I haven't stopped 3D printing since I bought my Bambu Lab A1. I've also designed and printed trophies for several game jams with up to 60 participants, and designed one for all Global Game Jam site organizers to print themselves."
+      },
+      {
+        "title": "Painting",
+        "content": "I also enjoy painting, from the miniatures I print myself to longboards. Some of those boards are made to ride, others to hang on the wall as a piece of art."
       },
       {
         "title": "Gear",
@@ -1102,8 +1123,23 @@
         ]
       }
     ],
+    "portrait": [
+      "../assets/images/3dPrinting/thumb.jpg",
+      "../assets/images/3dPrinting/gallery_1.webp",
+      "../assets/images/3dPrinting/gallery_2.webp",
+      "../assets/images/3dPrinting/gallery_5.webp"
+    ],
+    "wide": [
+      "../assets/images/3dPrinting/gallery_4.webp"
+    ],
     "gallery": [
-      "../assets/images/3dPrinting/thumb.jpg"
+      "../assets/images/3dPrinting/thumb.jpg",
+      "../assets/images/3dPrinting/gallery_1.webp",
+      "../assets/images/3dPrinting/gallery_2.webp",
+      "../assets/images/3dPrinting/gallery_5.webp",
+      "../assets/images/ggj/gallery_5.jpg",
+      "../assets/images/3dPrinting/gallery_3.webp",
+      "../assets/images/3dPrinting/gallery_4.webp"
     ]
   },
   {
