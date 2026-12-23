@@ -408,8 +408,8 @@
       "Unity",
       "No AI"
     ],
-    "thumb": "../assets/images/theFizzler/thumb.png",
-    "hero": "../assets/images/theFizzler/thumb.png",
+    "thumb": "../assets/images/theFizzler/thumb.jpeg",
+    "hero": "../assets/images/theFizzler/thumb.jpeg",
     "short": "A gimmicky game about spraying champagne in a club with your best friend.",
     "sections": [
       {
@@ -948,14 +948,7 @@
         ]
       }
     ],
-    "gallery": [
-      "../assets/images/ggj/gallery_1.jpg",
-      "../assets/images/ggj/gallery_2.jpg",
-      "../assets/images/ggj/gallery_4.gif",
-      "../assets/images/ggj/gallery_5.jpg",
-      "../assets/images/ggj/gallery_6.png",
-      "../assets/images/ggj/gallery_7.jpg"
-    ]
+    "gallery": []
   },
   {
     "slug": "ggj-site-organizer",
