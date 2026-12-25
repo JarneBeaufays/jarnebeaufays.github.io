@@ -800,7 +800,7 @@
       "No AI"
     ],
     "thumb": "../assets/images/immunoDeck/thumb.png",
-    "hero": "../assets/images/immunodeck/thumb.png",
+    "hero": "../assets/images/immunoDeck/thumb.png",
     "short": "VR prototype exploring immunology concepts via game technology.",
     "sections": [
       {
@@ -809,7 +809,7 @@
       }
     ],
     "gallery": [
-      "../assets/images/immunodeck/thumb.png"
+      "../assets/images/immunoDeck/thumb.png"
     ]
   },
   {
